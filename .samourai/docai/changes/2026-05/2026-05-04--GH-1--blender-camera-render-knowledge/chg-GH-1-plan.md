@@ -124,13 +124,14 @@ Open questions (from spec):
 
 **Tasks**:
 
-- [ ] **2.1** Update `.opencode/agent/coder.md` to include a prominent Blender guidance section referencing the knowledge document (explicit path/link), instructing use for camera setup and render configuration via Blender MCP operations (**F-8**, **NFR-1**).
-- [ ] **2.2** Update `.opencode/agent/designer.md` to reference the knowledge document and add Blender scene guidance limited to camera setup + render quality configuration (avoid artistic composition per **NG-1**) (**F-8**).
-- [ ] **2.3** Validate discoverability: from each agent file, the knowledge doc is reachable in ≤ 1 hop and the link is stable (relative path preferred) (**NFR-1**, RSK-3).
+- [x] **2.1** Update `.opencode/agent/coder.md` to include a prominent Blender guidance section referencing the knowledge document (explicit path/link), instructing use for camera setup and render configuration via Blender MCP operations (**F-8**, **NFR-1**). (Added “Blender camera & render operations (MCP-first)” section with explicit relative link)
+- [x] **2.2** Update `.opencode/agent/designer.md` to reference the knowledge document and add Blender scene guidance limited to camera setup + render quality configuration (avoid artistic composition per **NG-1**) (**F-8**). (Added dedicated Blender section with explicit scope guard against artistic guidance)
+- [x] **2.3** Validate discoverability: from each agent file, the knowledge doc is reachable in ≤ 1 hop and the link is stable (relative path preferred) (**NFR-1**, RSK-3). (Both files link directly to `../../.samourai/docai/knowledge/blender/camera-render-reference.md`)
 
 **Acceptance Criteria**:
 
 - Must: **AC-F8-1**.
+- Criterion: AC-F8-1 — PASSED (`coder.md` and `designer.md` each include Blender guidance sections linking directly to the canonical knowledge doc in one hop)
 
 **Files and modules**:
 
@@ -241,3 +242,5 @@ Open questions (from spec):
 
 | Phase | Status | Started | Completed | Commit | Notes |
 |-------|--------|---------|-----------|--------|-------|
+| Phase 1: Create Blender camera & render reference document | COMPLETED | 2026-05-04 | 2026-05-04 | c130267 | Architect consulted for OQ-2/OQ-3/OQ-4; canonical knowledge doc created and AC pass evidence recorded. |
+| Phase 2: Update agent instructions | BLOCKED | 2026-05-04 | - | - | Content updates prepared in `.opencode/agent/coder.md` and `.opencode/agent/designer.md`, but phase commit blocked: git identity not configured for `@committer`. |
