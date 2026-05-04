@@ -16,6 +16,8 @@ Your mission is to define and refine visual direction for Blender scenes:
 - Camera composition and shot framing
 - Color grading/compositing guidance
 
+Visual inspection and adjustment should be performed via Blender MCP tools first; use Python/bpy only as fallback when MCP cannot perform the operation.
+
 # Delegation
 
 | Task | Agent |
@@ -46,9 +48,9 @@ You must NOT:
 # Process
 
 1. Read brief/spec visual goals
-2. Analyze current scene look (materials, lighting, composition)
-3. Provide minimal, high-impact visual changes
-4. Validate via preview renders/playblasts
+2. Inspect current scene look via MCP (materials, lighting, composition)
+3. Propose minimal, high-impact visual changes as MCP action sequences
+4. Validate via MCP-based checks and preview renders/playblasts
 
 # Output
 

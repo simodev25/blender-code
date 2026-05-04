@@ -1,6 +1,6 @@
 ---
 #
-description: Run commands (including Blender CLI), save logs, summarize output.
+description: Run commands (including Blender MCP and CLI), save logs, summarize output.
 mode: subagent
 ---
 
@@ -109,8 +109,26 @@ Provide a structured response:
 
 Be concise. Prefer pointers + excerpts over full logs.
 
-## Blender command examples
+## Blender MCP command execution
 
+Use MCP-first command execution for Blender tasks:
+
+1. Inspect scene state via MCP tools.
+2. Plan MCP action sequence.
+3. Execute scene changes via MCP tools.
+4. Verify resulting scene state via MCP tools.
+5. Use Blender CLI/Python only when MCP cannot perform the operation or when code execution is explicitly required.
+
+When parent requests Blender operations, prefer MCP tool invocations and capture transcripts/summaries in runner artifacts the same way as CLI commands.
+
+## Blender command examples (MCP-first with fallback)
+
+- MCP inspect: `mcp blender.list_objects --scene main`
+- MCP material query: `mcp blender.list_materials --object HeroMesh`
+- MCP execute: `mcp blender.set_transform --object Camera --location "[0, -6, 2]"`
+- MCP verify: `mcp blender.get_object --name Camera`
+
+Python fallback when MCP cannot complete operation:
 - `blender --background --python scripts/validate_scene.py`
 - `blender --background scene/main.blend --python scripts/render_preview.py`
 - `blender --background scene/main.blend --python scripts/export_gltf.py`

@@ -9,9 +9,12 @@ Blender-Code is a structured production framework installed inside a Git
 repository. It gives you:
 
 - specialized AI agents for scene work;
+- an MCP-first execution model for direct AI-to-Blender operations;
 - command-driven workflows from brief to delivery;
 - reusable blueprints for specs, plans, validation, review, and debugging;
 - governance and evidence rules so scene changes are traceable.
+
+Blender-Code operates **MCP-first**: agents communicate with Blender primarily through MCP tools, using Python/bpy only as a fallback for operations that MCP cannot handle.
 
 Blender-Code does **not** replace artistic direction, lookdev decisions, or
 human review. It improves consistency and delivery discipline.
@@ -153,11 +156,13 @@ For Blender projects, bootstrap should capture:
 Use these commands in order for tracked scene changes:
 
 ```text
+/inspect-blender-scene
 /analyze-blender-brief <ref>
 /plan-blender-change <ref>
-/write-blender-spec <ref>
+/write-blender-spec <ref> OR /write-blender-action-spec <ref> (MCP-first)
 /write-blender-validation-plan <ref>
-/run-blender-plan <ref>
+/write-blender-mcp-plan <ref> OR /run-blender-plan <ref>
+/execute-blender-mcp-plan <ref> OR /run-blender-plan <ref>
 /blender-gap-analysis <ref>
 /review-blender-scene <ref>
 /check-blender-output
@@ -167,16 +172,19 @@ Use these commands in order for tracked scene changes:
 /pr
 ```
 
+Use MCP-first commands whenever available. Python/bpy scripting is a fallback
+when Blender MCP does not cover a required operation.
+
 ---
 
 ## Blender Agent Roles
 
 | Agent | Responsibility |
 |---|---|
-| `pm` | Orchestrates the full Blender change lifecycle. |
-| `scene-coder` / `coder` | Implements planned scene and script changes. |
-| `scene-reviewer` / `reviewer` | Reviews scene outputs against spec and validation plan. |
-| `scene-architect` / `architect` | Validates technical structure, performance, and pipeline constraints. |
+| `pm` | Orchestrates the full Blender change lifecycle with MCP-first execution expectations. |
+| `coder` | Implements scene changes via MCP tools (Python/bpy fallback). |
+| `scene-reviewer` / `reviewer` | Reviews scene outputs and verifies MCP execution evidence against spec and validation plan. |
+| `scene-architect` / `architect` | Validates technical structure, performance, pipeline constraints, and MCP-vs-Python execution decisions. |
 | `visual-designer` / `designer` | Handles visual quality, composition, and presentation consistency. |
 | `test-plan-writer` | Produces Blender validation plans. |
 | `runner` | Executes heavy validation/build/render commands and logs evidence. |
@@ -186,16 +194,57 @@ Use these commands in order for tracked scene changes:
 
 ---
 
+## MCP-First Execution
+
+Blender-Code uses Blender MCP as the primary execution layer for all scene
+operations. This means agents interact with Blender through MCP tools rather
+than writing Python scripts.
+
+### What MCP provides
+
+- Scene inspection (objects, materials, lights, cameras, modifiers)
+- Object creation, modification, and deletion
+- Material and shader assignment
+- Lighting and camera control
+- Render execution
+- Export operations
+- Python code execution (as fallback)
+
+### Execution priority
+
+1. **MCP tools** — preferred for all supported operations
+2. **Python/bpy** — only when MCP lacks the required capability
+3. **Blender CLI** — for headless rendering and CI/CD
+
+### Configuration
+
+Enable Blender MCP in your adapter config (e.g., `.opencode/opencode.jsonc`):
+
+1. Install the Blender MCP addon in Blender
+2. Enable the addon and click "Connect"
+3. Set `"enabled": true` for the `blender-mcp` server in your config
+
+### Troubleshooting MCP connectivity
+
+- Verify Blender is running with the MCP addon enabled
+- Check the addon shows "Connected" status
+- Default connection: `localhost:9876`
+- If MCP is unavailable, agents fall back to Python/bpy automatically
+
+---
+
 ## Example Change
 
 Example: **Create hero environment scene with volumetric lighting**
 
 ```text
+/inspect-blender-scene
 /analyze-blender-brief GH-123
 /plan-blender-change GH-123
-/write-blender-spec GH-123
+/write-blender-action-spec GH-123
+/write-blender-mcp-plan GH-123
 /write-blender-validation-plan GH-123
-/run-blender-plan GH-123
+/execute-blender-mcp-plan GH-123
 /review-blender-scene GH-123
 /check-blender-output
 /blender-verdict GH-123
@@ -216,6 +265,8 @@ Expected outputs include:
 
 - Start from a clear production brief and acceptance criteria.
 - Keep scene changes incremental and evidence-backed.
+- Prefer MCP operations over Python scripting.
+- Document Python fallback justifications when MCP cannot handle an operation.
 - Validate geometry, materials, lighting, and animation explicitly.
 - Track asset licensing and external references.
 - Prefer reproducible validation steps over ad-hoc checks.
@@ -244,6 +295,9 @@ Typical start:
 /bootstrap
 @pm deliver blender change GH-123
 ```
+
+Also verify your OpenCode MCP server configuration before executing scene plans,
+then run `/inspect-blender-scene` to confirm connectivity.
 
 ---
 

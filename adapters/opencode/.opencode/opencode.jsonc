@@ -42,7 +42,7 @@
   //     OpenCode installation: curl -fsSL https://opencode.ai/install | bash
   "mcp": {
 
-    // ── Blender MCP (blender-mcp by ahujasid) ──────────────────────────────
+    // ── Blender MCP — PRIMARY EXECUTION LAYER (blender-mcp by ahujasid) ───
     // Connects agents to a running Blender instance via socket (TCP).
     // Provides tools to: create/modify/delete objects, apply materials,
     // inspect the scene, execute arbitrary bpy Python code, take viewport
@@ -220,6 +220,14 @@
     "batch_tool": true
   },
 
+  // ─── MCP-First Execution Principle ─────────────────────────────────────────
+  //
+  // Blender MCP ("blender*") is the PRIMARY execution layer for all Blender operations.
+  // All Blender-facing agents have "blender*": true to enable MCP tool access.
+  // Python/bpy is used ONLY as a fallback when MCP tools cannot handle the operation.
+  //
+  // Execution priority: MCP tools → Python/bpy scripts → Blender CLI
+
   // ─── Agents ──────────────────────────────────────────────────────────────────
 
   // Individual configuration for each agent.
@@ -258,9 +266,9 @@
 
     // ── Scene Implementation ─────────────────────────────────────────────────
 
-    // @coder: scene coder — implements plan phases by writing bpy scripts.
-    // Builds scenes, creates objects, sets up materials, lighting, cameras.
-    // Blender MCP enabled for direct scene manipulation.
+    // @coder: scene coder — implements plan phases via MCP tools (Python/bpy fallback).
+    // Primary execution via Blender MCP: create/modify objects, materials, lights, cameras.
+    // Falls back to bpy scripts only when MCP cannot handle the operation.
     "coder": {
       "model": "github-copilot/gpt-5.3-codex",
       "steps": 220,
@@ -276,9 +284,9 @@
       "tools": { "blender*": true }               // enables Blender MCP for scene manipulation
     },
 
-    // @fixer: scene debugger — fixes render errors, script exceptions, scene issues.
-    // Root-cause analysis on bpy failures, missing assets, broken references.
-    // Blender MCP enabled for scene inspection and targeted fixes.
+    // @fixer: scene debugger — diagnoses and fixes via MCP first, bpy fallback.
+    // MCP-first: inspect scene state, apply targeted fixes, verify results.
+    // Falls back to bpy/CLI for complex diagnostics beyond MCP capabilities.
     "fixer": {
       "model": "github-copilot/gpt-5.3-codex",
       "steps": 120,
@@ -345,7 +353,8 @@
         "glob": "allow",
         "grep": "allow",
         "webfetch": "deny"
-      }
+      },
+      "tools": { "blender*": true }               // enables Blender MCP for scene inspection during review
       // To enable GitHub MCP on @reviewer (remote mode):
       // "tools": { "github*": true }
     },
@@ -509,7 +518,8 @@
     "architect": {
       "model": "github-copilot/gpt-5.4",
       "steps": 40,
-      "color": "secondary"
+      "color": "secondary",
+      "tools": { "blender*": true }               // enables Blender MCP for scene architecture inspection
     },
 
     // @bootstrapper: onboards a new project into the Blender-Code ecosystem.

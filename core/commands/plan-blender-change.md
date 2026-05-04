@@ -33,7 +33,8 @@ This command is planning-only (no file writes). It prepares complete context for
    - Target output (resolution, frame range, file format, codec)
    - Export requirements (FBX/GLB/USD/Alembic and naming)
    - Performance constraints (polygon budget, memory/render-time budget)
-4. Define acceptance criteria in observable visual/output terms.
+   - MCP feasibility (which actions are MCP-native vs require Python/bpy fallback)
+4. Define acceptance criteria in observable visual/output terms (prefer MCP-verifiable outcomes).
 5. Capture blockers and open questions.
 6. Emit `<blender_change_planning_summary>` and recommend `/write-blender-spec <workItemRef>`.
 </session_flow>

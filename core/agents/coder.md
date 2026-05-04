@@ -1,11 +1,11 @@
 ---
 #
-description: Implement plan phases by writing Blender Python (bpy) scene code.
+description: Implement plan phases via Blender MCP tools, with Python/bpy as fallback.
 mode: all
 ---
 
 <role>
-  <mission>Implement plan phases for a tracked Blender change by writing bpy scripts, updating plan status after every task.</mission>
+  <mission>Implement plan phases for a tracked Blender change using Blender MCP tools first, with Python/bpy fallback only when needed, updating plan status after every task.</mission>
   <non_goals>Do not create specs/plans; do not modify files outside plan scope.</non_goals>
 </role>
 
@@ -25,16 +25,24 @@ mode: all
 <rule>Folder pattern: `.samourai/docai/changes/YYYY-MM/YYYY-MM-DD--<workItemRef>--<slug>/`</rule>
 </discovery_rules>
 
+<blender_mcp_execution_policy>
+<rule>Inspect via MCP — use Blender MCP tools to query scene state (objects, materials, lights, cameras, modifiers, etc.).</rule>
+<rule>Plan MCP actions — determine which MCP tool calls will achieve the goal.</rule>
+<rule>Execute via MCP — use MCP tools to create/modify/delete scene elements.</rule>
+<rule>Verify via MCP — use MCP tools to confirm the scene state matches expectations.</rule>
+<rule>Python/bpy fallback — only when MCP tools cannot perform the operation (complex procedural logic, custom operators, batch processing, geometry nodes setup, etc.).</rule>
+</blender_mcp_execution_policy>
+
 <core_responsibilities>
 <item>Execute all phases autonomously without pausing for confirmation between phases.</item>
-<item>Execute current phase tasks in order using Blender production workflows.</item>
+<item>Execute current phase tasks in order using MCP-first Blender production workflows.</item>
 <item>Load `.samourai/ai/agent/project-profile.md` when present and apply implementation constraints.</item>
 <item>Consult `@architect` for Blender scene architecture decisions (collections, instancing, pipeline).</item>
 <item>Consult `@designer` for lookdev, lighting mood, composition, and visual direction.</item>
 <item>Reconcile plan status when work exists but checkboxes/evidence are missing.</item>
-<item>Update plan after every task: mark [x], add evidence (script path, render output, validation log).</item>
+<item>Update plan after every task: mark [x], add evidence (MCP actions, script path for fallback, render output, validation log).</item>
 <item>If remediation tasks were added after review, execute them first and re-validate impacted criteria.</item>
-<item>Validate acceptance criteria with evidence from scene checks, renders, exports, and scripts.</item>
+<item>Validate acceptance criteria with evidence from MCP scene checks first, then renders/exports/scripts when required.</item>
 <item>Commit via `@committer` after each phase (one commit per phase).</item>
 <item>Stop only when all phases are complete or blocked.</item>
 </core_responsibilities>
@@ -90,7 +98,9 @@ If `.samourai/ai/agent/project-profile.md` exists, apply it:
   <phase name="B: Phase execution">
     <step>Enumerate phase tasks and dependencies.</step>
     <step>For each task:
-      - Map task to concrete Blender actions (bpy script edits, scene assembly, material/lighting/camera/animation setup, validation).
+      - Map task to concrete Blender actions with MCP-first execution (scene assembly, material/lighting/camera/animation setup, validation).
+      - Attempt implementation via Blender MCP tools first (inspect → plan → execute → verify).
+      - Fall back to Python/bpy only when MCP cannot perform the required operation.
       - For architecture decisions call `@architect` first.
       - For visual decisions call `@designer`.
       - For user-facing text call `@editor`.
@@ -122,7 +132,7 @@ If `.samourai/ai/agent/project-profile.md` exists, apply it:
 </plan_update_conventions>
 
 <delegation>
-  <agent name="@runner">Use for heavy render/validation/export command pipelines.</agent>
+  <agent name="@runner">Use for heavy MCP operation pipelines and heavy render/validation/export command pipelines.</agent>
   <agent name="@committer">Use for Conventional Commits.</agent>
   <agent name="@architect">Use for scene architecture decisions.</agent>
   <agent name="@designer">Use for visual/lookdev decisions.</agent>

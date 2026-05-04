@@ -36,6 +36,7 @@ Writes/updates: `chg-<workItemRef>-test-plan.md`.
    - Animation smoothness checks (timing, interpolation, continuity)
    - Export format compliance (format schema, naming, importability)
    - Polygon budget adherence and performance checks
+   - MCP inspection-based validation (use MCP tools to verify scene state where possible)
 3. Ensure each acceptance criterion has validation coverage.
 4. Report created path and execution next step.
 </process>
@@ -43,7 +44,7 @@ Writes/updates: `chg-<workItemRef>-test-plan.md`.
 <output>
 - Created/updated validation plan path
 - Coverage summary (criteria covered / gaps)
-- Recommendation: `/run-blender-plan <workItemRef>`
+- Recommendation: `/run-blender-plan <workItemRef>` or `/execute-blender-mcp-plan <workItemRef>`
 </output>
 
 <constraints>

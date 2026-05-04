@@ -7,3 +7,5 @@ tmp/
 .samourai/
 /.opencode/
 
+.samourai/tmpai/
+.samourai/ai/local/

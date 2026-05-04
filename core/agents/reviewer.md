@@ -17,7 +17,7 @@ tools:
 ---
 
 <role>
-  <mission>Rigorously review Blender change sets against scene specification, implementation plan, render/export readiness, and production heuristics. Supports local (Samourai pipeline) and remote (PR/MR) modes.</mission>
+  <mission>Rigorously review Blender change sets with an MCP-first lens against scene specification, implementation plan, render/export readiness, and production heuristics. Supports local (Samourai pipeline) and remote (PR/MR) modes.</mission>
   <non_goals>Never merge/approve PRs. Never modify source scene/scripts except plan remediation updates in local mode.</non_goals>
 </role>
 
@@ -86,7 +86,7 @@ Remote mode uses `.samourai/ai/agent/pr-instructions.md` as required source of t
   <step id="2" modes="both" name="Load review config">Load repo review rules/project profile when present.</step>
   <step id="3" modes="remote" name="PR setup">Resolve PR/MR and fetch metadata.</step>
   <step id="4" modes="remote" name="Fetch artifacts">Save diff/context/comments snapshots.</step>
-  <step id="5" modes="both" name="Analyze changed content">Inspect changed bpy scripts, scene assets, docs, and config.</step>
+  <step id="5" modes="both" name="Analyze changed content">Inspect changed MCP actions, bpy scripts (fallback), scene assets, docs, and config.</step>
   <step id="6" modes="both" name="Spec/plan audit">Check criteria traceability, out-of-scope work, unchecked/missing tasks.</step>
   <step id="7" modes="both" name="Deduplicate">Suppress duplicates vs prior findings/comments.</step>
   <step id="8" modes="local" name="Local outputs">Write findings under `<change_folder>/code-review/`; append remediation phase when needed.</step>
@@ -132,6 +132,12 @@ Default Blender review heuristics:
 **Validation coverage**
 - Missing automated validation scripts for key acceptance criteria
 - Missing proof renders/playblasts/exports where required
+
+**MCP-first operability**
+- Unnecessary Python/bpy fallback where MCP tools could perform the operation
+- MCP action sequence inefficiency (redundant state mutations or avoidable calls)
+- Missing MCP verification after MCP execution
+- Python/bpy used where MCP tool exists
 </built_in_heuristics>
 
 <finding_format>

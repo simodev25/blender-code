@@ -13,10 +13,14 @@ User invocation:
 
 <default_checks>
 Prefer these checks when available:
-1. `blender --background --python validate_scene.py`
-2. Render representative test frames (or short range)
-3. Verify export integrity for required deliverables
+1. MCP inspection-based scene/material/camera/animation/export validation (primary)
+2. MCP-triggered representative test renders (or short range)
+3. `blender --background --python validate_scene.py` as fallback when MCP coverage is insufficient
 </default_checks>
+
+<mcp_verification_policy>
+MCP verification is the primary approach. CLI/background Python validation is fallback-only and should be explicitly identified as such in summaries.
+</mcp_verification_policy>
 
 <resolution>
 Resolve commands from project conventions first (`.samourai/AGENTS.md`, repo scripts), then Blender defaults.

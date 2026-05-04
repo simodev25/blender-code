@@ -16,6 +16,7 @@ All must pass for GO:
 - Scene renders without errors
 - All required scene objects are present
 - Required materials are assigned
+- MCP scene inspection confirms required state (when MCP is available)
 </hard_gates>
 
 <soft_gates>
@@ -23,6 +24,7 @@ Used for quality warning profile:
 - Render quality (noise/artifacts/composition)
 - Animation smoothness and continuity
 - Export formats tested and importable
+- MCP coverage ratio acceptable (minimal Python fallback)
 </soft_gates>
 
 <process>

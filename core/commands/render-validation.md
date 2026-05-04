@@ -12,9 +12,14 @@ User invocation:
 
 <default_resolution>
 Resolve command from project conventions first, else use Blender defaults:
-- `blender --background --python validate_scene.py`
+- Blender MCP render triggers and MCP scene/render inspection (primary)
+- `blender --background --python validate_scene.py` (fallback)
 - project render-validation scripts if defined
 </default_resolution>
+
+<mcp_render_policy>
+Use MCP render execution as primary validation approach. Use CLI/background Python only when MCP cannot execute required render operations or is unavailable.
+</mcp_render_policy>
 
 <checks>
 - render sample frames for required cameras/frame ranges

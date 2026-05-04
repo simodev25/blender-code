@@ -21,7 +21,12 @@ User invocation:
 <rule>Locate change folder from workItemRef.</rule>
 <rule>Load `chg-<workItemRef>-spec.md` and `chg-<workItemRef>-plan.md`.</rule>
 <rule>Use produced scene evidence (.blend notes, renders, exports) when available.</rule>
+<rule>Include MCP scene inspection evidence for current scene state verification.</rule>
 </discovery_rules>
+
+<mcp_inspection>
+Use Blender MCP scene inspection as part of review to validate object/material/light/camera/animation/render state against spec and plan evidence.
+</mcp_inspection>
 
 <review_focus>
 Evaluate and report issues in these Blender-specific categories:
@@ -32,6 +37,7 @@ Evaluate and report issues in these Blender-specific categories:
 - Animation gaps (timing, continuity, missing keys)
 - Render setting mismatches vs specification
 - Export/delivery mismatch (format, naming, integrity)
+- MCP action efficiency — Python used where equivalent MCP tool/action exists
 </review_focus>
 
 <remediation_phase>

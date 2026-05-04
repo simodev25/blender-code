@@ -27,12 +27,14 @@ User invocation: `/blender-gap-analysis <workItemRef>`
    - Spec → Plan: each requirement has executable tasks?
    - Plan → Scene: required objects/materials/lighting/cameras/animation delivered?
    - Spec → Validation: each acceptance criterion verifiable?
+   - MCP coverage: operations using Python/bpy where MCP tools would suffice?
 4. Generate severity-ranked gap report with remediation suggestions.
 </process>
 
 <output>
 - Coverage matrix by Blender domain
 - Gap list (critical/major/minor)
+- MCP coverage gaps (Python fallback used where MCP would suffice)
 - PASS/FAIL verdict
 - Recommended next command (`/run-blender-plan` or `/review-blender-scene`)
 </output>

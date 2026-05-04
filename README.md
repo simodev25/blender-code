@@ -21,6 +21,8 @@ Blender-Code is an **AI-assisted Blender production environment** that turns a G
 
 It combines specialized agents, reproducible workflows, and governance rules so Blender scene production is consistent, reviewable, and scalable.
 
+It uses **Blender MCP as the primary execution layer** — agents inspect, create, modify, validate, render, and export scenes directly via MCP tools. Python/bpy scripting serves as a secondary fallback for operations that MCP cannot cover.
+
 ---
 
 ## 🚨 Problem Statement
@@ -30,12 +32,14 @@ Blender production often suffers from:
 - inconsistent scene quality across artists and revisions;
 - weak workflow structure from brief to delivery;
 - ad-hoc scripting without clear validation;
+- fragile or missing direct AI-to-Blender communication paths;
 - missing traceability for quality, performance, and review decisions.
 
 Blender-Code addresses this with:
 
 - ✅ standardized scene workflow;
 - ✅ specialized Blender agents;
+- ✅ MCP-first execution: direct AI-to-Blender communication via MCP tools;
 - ✅ validation-first delivery gates;
 - ✅ blueprints and governance for repeatable outputs.
 
@@ -45,17 +49,19 @@ Blender-Code addresses this with:
 
 Use this command sequence for tracked Blender changes:
 
+0. `/inspect-blender-scene` (scene state baseline)
 1. `/analyze-blender-brief <ref>`
 2. `/plan-blender-change <ref>`
-3. `/write-blender-spec <ref>`
+3. `/write-blender-spec <ref>` (or `/write-blender-action-spec <ref>` for MCP-first specs)
 4. `/write-blender-validation-plan <ref>`
-5. `/run-blender-plan <ref>`
-6. `/blender-gap-analysis <ref>`
-7. `/review-blender-scene <ref>`
-8. `/check-blender-output`
-9. `/blender-verdict <ref>`
-10. `/sync-blender-docs <ref>`
-11. `/commit` → `/pr`
+5. `/write-blender-mcp-plan <ref>` (or `/run-blender-plan <ref>`)
+6. `/execute-blender-mcp-plan <ref>` (or `/run-blender-plan <ref>`)
+7. `/blender-gap-analysis <ref>`
+8. `/review-blender-scene <ref>`
+9. `/check-blender-output`
+10. `/blender-verdict <ref>`
+11. `/sync-blender-docs <ref>`
+12. `/commit` → `/pr`
 
 ---
 
@@ -91,10 +97,32 @@ Blender-Code architecture is layered:
 
 1. **Interaction layer**: commands and agent prompts
 2. **Orchestration layer**: PM-driven lifecycle and delegation
-3. **Execution layer**: scene coder/reviewer/architect/designer agents
+3. **Execution layer**: MCP-first scene operations → Python/bpy fallback → CLI validation
 4. **Skill layer**: reusable Blender production practices
 5. **Context layer**: project profile, change artifacts, local memory
 6. **Governance layer**: permissions, evidence, quality gates, PR controls
+
+---
+
+## 🔌 MCP-First Execution Model
+
+Blender-Code uses **Blender MCP** (Model Context Protocol) as the primary interface between AI agents and Blender:
+
+| Priority | Method | Use Case |
+|----------|--------|----------|
+| 1st | Blender MCP tools | Scene inspection, object CRUD, materials, lights, cameras, rendering, export |
+| 2nd | Python/bpy scripts | Complex procedural logic, geometry nodes wiring, custom operators, batch processing |
+| 3rd | Blender CLI | Headless rendering, background validation, CI/CD pipelines |
+
+**Execution policy** (applied by all Blender agents):
+
+1. **Inspect via MCP** — query scene state before acting
+2. **Plan MCP actions** — determine which MCP tools will achieve the goal
+3. **Execute via MCP** — perform scene changes through MCP tools
+4. **Verify via MCP** — confirm scene state matches expectations
+5. **Python fallback** — use bpy only when MCP cannot fulfill the operation
+
+MCP server: [`blender-mcp`](https://github.com/ahujasid/blender-mcp) — configure in `.opencode/opencode.jsonc` or equivalent adapter config.
 
 ---
 

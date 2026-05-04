@@ -38,11 +38,13 @@ Writes/updates: `chg-<workItemRef>-spec.md` in the canonical change folder.
    - Render settings (engine, quality, color management)
    - Export specifications (formats, naming, delivery artifacts)
    - Acceptance criteria and definition of done in production terms
+   - MCP action classification (each requirement tagged as MCP-native, Python-fallback, or Hybrid)
 4. Report spec path and recommended next step.
 </process>
 
 <output>
 - Created/updated spec path
+- MCP coverage ratio (percentage of requirements that are MCP-native)
 - Recommendation: `Run /write-plan <workItemRef>`, then `/write-blender-validation-plan <workItemRef>`, then `/run-blender-plan <workItemRef>`
 </output>
 

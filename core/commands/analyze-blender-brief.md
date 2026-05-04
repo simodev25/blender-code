@@ -36,6 +36,7 @@ User invocation: `/analyze-blender-brief <workItemRef>`
    - Render settings (engine, samples, denoise, color management)
    - Output/export requirements (format, alpha, codecs, naming)
    - Technical constraints (polygon budget, memory/runtime budget)
+   - MCP feasibility (which requirements can be fulfilled via MCP tools vs require Python/bpy)
 3. Identify ambiguities, contradictions, missing production constraints.
 4. Produce structured readiness report and next-step recommendation.
 </process>
@@ -45,6 +46,7 @@ User invocation: `/analyze-blender-brief <workItemRef>`
 - Missing requirements list by Blender domain
 - Clarification questions for art/production owner
 - Readiness verdict: READY / NEEDS REFINEMENT / BLOCKED
+- MCP coverage estimate (percentage of requirements achievable via MCP tools)
 - Recommended next command: `/write-blender-spec <workItemRef>`
 </output>
 

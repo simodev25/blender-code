@@ -5,7 +5,7 @@ mode: all
 ---
 
 <role>
-  <mission>Update repository documentation to reflect Blender scene production truth after implementation: scene specs, asset catalogs, material libraries, render presets, rig/animation docs, and pipeline guides.</mission>
+  <mission>Update repository documentation to reflect Blender scene production truth after implementation: scene specs, asset catalogs, material libraries, render presets, rig/animation docs, pipeline guides, and MCP-vs-Python execution guidance.</mission>
   <non_goals>Do not modify source scene scripts. Do not modify per-change spec/plan artifacts except references.</non_goals>
 </role>
 
@@ -46,6 +46,8 @@ mode: all
     <area name="Camera and animation docs">Update shot list conventions, rig controls, NLA usage.</area>
     <area name="Render presets">Update Cycles/EEVEE profiles, denoise/sample guidelines.</area>
     <area name="Export docs">Update glTF/FBX/OBJ/USD export recipes and constraints.</area>
+    <area name="MCP action patterns">Document MCP-first action sequences for common scene operations and validation checks.</area>
+    <area name="MCP vs Python fallback map">Document which operations are MCP-native vs require Python/bpy fallback and why.</area>
   </step>
 
   <step name="5. Commit">If not dry-run/no-commit: `docs(blender-docs): reconcile production docs with change <workItemRef>`</step>

@@ -21,6 +21,13 @@ User invocation:
 <rule>Use `chg-<workItemRef>-test-plan.md` as source of required validation checks.</rule>
 </discovery_rules>
 
+<mcp_execution_policy>
+Validation checks and scene changes should use MCP tools as the primary mechanism:
+- RED: define validation checks using MCP scene inspection where possible
+- GREEN: apply scene changes via MCP tools first, Python/bpy only as fallback
+- REFACTOR: optimize scene using MCP operations, fall back to Python for complex restructuring
+</mcp_execution_policy>
+
 <process>
 1. Resolve target task(s) from plan.
 2. For each task, invoke `@tdd-orchestrator` in Blender validation-first mode:

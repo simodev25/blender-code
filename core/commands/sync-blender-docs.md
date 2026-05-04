@@ -19,6 +19,7 @@ Focus documentation sync on:
 - Scene documentation (layout, object groups, camera setup)
 - Render preset documentation
 - Export/delivery conventions
+- MCP action patterns and Python fallback documentation
 </scope>
 
 <process>
