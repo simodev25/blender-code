@@ -83,8 +83,8 @@ Open questions (from spec):
 
 **Tasks**:
 
-- [ ] **1.1** Resolve and document the canonical location for the knowledge document (addresses **OQ-2**). If conventions are unclear: **Decision needed: consult `@architect`**.
-- [ ] **1.2** Create the Blender camera & render reference document at the decided location, including:
+- [x] **1.1** Resolve and document the canonical location for the knowledge document (addresses **OQ-2**). If conventions are unclear: **Decision needed: consult `@architect`**. (Resolved with `@architect`: canonical path `.samourai/docai/knowledge/blender/camera-render-reference.md`)
+- [x] **1.2** Create the Blender camera & render reference document at the decided location, including: (Created `.samourai/docai/knowledge/blender/camera-render-reference.md` with F-1..F-7 defaults and deterministic portrait split)
   - Focal length presets per scene type (≥ 5) with rationale (**F-1**, **NFR-2**)
   - Sensor default 36×24 mm and clipping plane defaults (standard, product/macro, architectural exterior) (**F-2**)
   - Camera positioning heuristic formula + per-scene-type `focal_factor` table and elevation defaults (**F-3**; format choice per **OQ-3**)
@@ -92,11 +92,19 @@ Open questions (from spec):
   - Quality tiers table: preview 64, draft 128, production 256–512 (+ adaptive) (**F-5**)
   - Denoiser defaults: OIDN, when required, passes (combined + albedo + normal) (**F-6**, DEC-3)
   - Resolution standards: production ≥ 1920×1080; draft ≥ 1280×720; preview render-scale guidance (**F-7**)
-- [ ] **1.3** Add maintainability content: version tag “Blender 4.x” on every defaults table and a “How to update for new Blender major versions” section, including the “review trigger” note and ownership decision placeholder for **OQ-1** (**NFR-3**, **NFR-5**, RSK-2).
+- [x] **1.3** Add maintainability content: version tag “Blender 4.x” on every defaults table and a “How to update for new Blender major versions” section, including the “review trigger” note and ownership decision placeholder for **OQ-1** (**NFR-3**, **NFR-5**, RSK-2). (Added Blender 4.x tagging per defaults section/table + update procedure + OQ-1 ownership placeholder)
 
 **Acceptance Criteria**:
 
 - Must: **AC-F1-1**, **AC-F2-1**, **AC-F3-1**, **AC-F4-1**, **AC-F5-1**, **AC-F6-1**, **AC-F7-1**, **AC-NFR3-1**.
+- Criterion: AC-F1-1 — PASSED (knowledge doc includes deterministic focal-length presets for 6 scene types)
+- Criterion: AC-F2-1 — PASSED (sensor default 36×24 mm and 3 clipping profiles documented)
+- Criterion: AC-F3-1 — PASSED (`camera_distance = subject_bounding_box_diagonal × focal_factor` with per-scene table)
+- Criterion: AC-F4-1 — PASSED (deterministic Cycles vs EEVEE decision tree documented)
+- Criterion: AC-F5-1 — PASSED (tier minimums preview/draft/production = 64/128/256+ with failure rule)
+- Criterion: AC-F6-1 — PASSED (OIDN defaults + required passes + draft/production failure condition)
+- Criterion: AC-F7-1 — PASSED (draft/prod minimum resolutions and failure conditions documented)
+- Criterion: AC-NFR3-1 — PASSED (defaults tables/sections tagged Blender 4.x)
 
 **Files and modules**:
 
@@ -218,7 +226,7 @@ Open questions (from spec):
 |----------|----------|------|
 | Change specification | ./chg-GH-1-spec.md | Spec |
 | Implementation plan | ./chg-GH-1-plan.md | Plan |
-| Blender camera & render knowledge document | (resolved in Phase 1.1) | Doc (new) |
+| Blender camera & render knowledge document | ../../../../.samourai/docai/knowledge/blender/camera-render-reference.md | Doc (new) |
 | Coder agent instructions | ../../../../.opencode/agent/coder.md | Doc (updated) |
 | Designer agent instructions | ../../../../.opencode/agent/designer.md | Doc (updated) |
 | Scene review checklist | ../../../../blueprints/scene-review/scene-review-checklist.md | Checklist (updated) |
