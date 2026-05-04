@@ -189,13 +189,14 @@ Open questions (from spec):
 
 **Tasks**:
 
-- [ ] **4.1** Spec reconciliation: verify the knowledge document, agent links, and checklist cover all capabilities **F-1…F-9** and acceptance criteria **AC-F1-1…AC-F9-2**, plus **AC-NFR3-1** and **AC-NFR4-1**; resolve mismatches.
-- [ ] **4.2** Version bump per repo conventions for a `minor` docs change (identify the repo’s canonical versioning file/process and apply the appropriate bump).
-- [ ] **4.3** Housekeeping review: ensure the open-question outcomes are either resolved (preferred) or explicitly documented as remaining (especially **OQ-1** ownership) without blocking baseline correctness.
+- [x] **4.1** Spec reconciliation: verify the knowledge document, agent links, and checklist cover all capabilities **F-1…F-9** and acceptance criteria **AC-F1-1…AC-F9-2**, plus **AC-NFR3-1** and **AC-NFR4-1**; resolve mismatches. (Reconciled: knowledge doc contains F-1..F-7 + Blender 4.x tags; `coder.md`/`designer.md` one-hop links satisfy F-8; checklist section satisfies F-9 with measurable thresholds)
+- [x] **4.2** Version bump per repo conventions for a `minor` docs change (identify the repo’s canonical versioning file/process and apply the appropriate bump). (Completed with no file change: no canonical repo-wide version artifact/process exists for non-tool docs; tool-local versioning convention not applicable to GH-1 scope)
+- [x] **4.3** Housekeeping review: ensure the open-question outcomes are either resolved (preferred) or explicitly documented as remaining (especially **OQ-1** ownership) without blocking baseline correctness. (OQ-1 remains explicitly open in knowledge doc as non-blocking for Blender 4.x baseline; follow-up maintainer assignment required before next Blender major update)
 
 **Acceptance Criteria**:
 
 - Must: All acceptance criteria referenced by phases 1–3 are satisfied and no checklist items violate NFR-4.
+- Criterion: Phase 4 final gate — PASSED (AC-F1-1..AC-F9-2 and AC-NFR3-1/AC-NFR4-1 validated via prior phase evidence + final reconciliation audit; no subjective criteria introduced in checklist additions)
 
 **Files and modules**:
 
@@ -247,4 +248,5 @@ Open questions (from spec):
 |-------|--------|---------|-----------|--------|-------|
 | Phase 1: Create Blender camera & render reference document | COMPLETED | 2026-05-04 | 2026-05-04 | c130267 | Architect consulted for OQ-2/OQ-3/OQ-4; canonical knowledge doc created and AC pass evidence recorded. |
 | Phase 2: Update agent instructions | COMPLETED | 2026-05-04 | 2026-05-04 | 57af0c9 | Agent guidance now links directly to canonical Blender camera/render reference in one hop (`coder.md`, `designer.md`). |
-| Phase 3: Update scene review checklist with camera & render validation criteria | COMPLETED | 2026-05-04 | 2026-05-04 | - | Added measurable Blender 4.x camera/render quality checks with thresholds for focal length, distance heuristic, clipping, engine, samples, denoiser, and resolution. |
+| Phase 3: Update scene review checklist with camera & render validation criteria | COMPLETED | 2026-05-04 | 2026-05-04 | f46dc12 | Added measurable Blender 4.x camera/render quality checks with thresholds for focal length, distance heuristic, clipping, engine, samples, denoiser, and resolution. |
+| Phase 4: Finalize and Release | COMPLETED | 2026-05-04 | 2026-05-04 | - | Reconciled F-1..F-9 and all linked ACs; confirmed version-bump N/A per repo conventions for non-tool docs; retained OQ-1 as explicit non-blocking follow-up. |
