@@ -108,15 +108,15 @@ Good agent prompts are:
 3. **Specific about output** - What should the agent return?
 
 ```markdown
-Fix the 3 failing tests in src/agents/agent-tool-abort.test.ts:
+Fix the 3 failing validations in scripts/scene_integrity_check.py:
 
-1. "should enforce required hero material slots" - expected MAT_Hero_Body missing
-2. "should keep camera path within frame range" - keyframe exceeds shot end
-3. "should export required node metadata" - expects 3 metadata fields but gets 0
+1. "hero mesh must have required material slots" - expected MAT_Hero_Body missing
+2. "camera path must stay inside shot frame range" - keyframe exceeds shot end
+3. "exported nodes must include required metadata" - expects 3 metadata fields but gets 0
 
 These appear to be independent Blender validation issues. Your task:
 
-1. Read the validation file and understand what each check verifies
+1. Read the validation script and understand what each check verifies
 2. Identify root cause - scene setup issue, script bug, or expectation mismatch?
 3. Fix by:
    - Correcting scene/script logic where needed
@@ -131,7 +131,7 @@ Return: Summary of what you found and what you fixed.
 ## Common Mistakes
 
 **❌ Too broad:** "Fix all the tests" - agent gets lost
-**✅ Specific:** "Fix agent-tool-abort.test.ts" - focused scope
+**✅ Specific:** "Fix scene_integrity_check.py" - focused scope
 
 **❌ No context:** "Fix the race condition" - agent doesn't know where
 **✅ Context:** Paste the error messages and test names

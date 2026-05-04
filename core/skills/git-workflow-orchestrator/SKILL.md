@@ -64,7 +64,7 @@ Vérifier :
 2. Vulnérabilités de sécurité
 3. Problèmes de performance
 4. Gestion d'erreurs manquante
-5. Code debug non retiré (`console.log`, `print`, `debugger`)
+5. Code debug non retiré (`print()`, `pdb`/`breakpoint()`, `bpy.app.debug`)
 6. Secrets ou credentials exposés
 
 Sauvegarder dans `.git-workflow/01-code-review.md`.

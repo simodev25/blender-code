@@ -104,31 +104,23 @@ Flow 1: ...
 
 <!-- Items to consider in future changes -->
 
-## 8. INTERFACES & INTEGRATION CONTRACTS
+## 8. SCENE CONTRACTS & PIPELINE INTEGRATION
 
-### 8.1 REST / HTTP Endpoints
+### 8.1 Export Deliverables
 
-<!-- Table or description of new/modified endpoints. N/A if none. -->
+<!-- Formats (glTF, FBX, OBJ, USD, EXR), naming conventions, delivery paths -->
 
-### 8.2 Events / Messages
+### 8.2 Asset Dependencies
 
-<!-- Table or description of new/modified events. N/A if none. -->
+<!-- External assets required: HDRIs, textures, models from asset libraries (Poly Haven, etc.) -->
 
-### 8.3 Data Model Impact
+### 8.3 Collection & Data Structure
 
-<!-- Table format:
-| ID | Element | Description |
-|----|---------|-------------|
-| DM-1 | ... | ... |
--->
+<!-- Expected Blender collection hierarchy, object naming, custom properties -->
 
-### 8.4 External Integrations
+### 8.4 Pipeline Integrations
 
-<!-- External APIs or services affected. N/A if none. -->
-
-### 8.5 Backward Compatibility
-
-<!-- Describe backward compatibility implications -->
+<!-- Render farm, compositing pipeline, downstream tools (After Effects, Unreal, etc.) -->
 
 ## 9. NON-FUNCTIONAL REQUIREMENTS (NFRs)
 

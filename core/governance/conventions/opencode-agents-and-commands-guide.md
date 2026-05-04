@@ -87,7 +87,7 @@ Use these when you need intelligent analysis or orchestration.
 | `@test-plan-writer` | **Test Plan Author**. Generates test plans with traceable coverage.                      | Invoked by PM or via `/write-test-plan`.        |
 | `@reviewer`       | **Reviewer**. Reviews code against spec/plan (read-only).                                  | Invoked by PM or via `/review`.                 |
 | `@fixer`          | **Troubleshooter**. Fixes broken tests or quality gates.                                   | Use when tests fail or bugs arise.              |
-| `@designer`       | **Designer**. Implements UI/UX per design system.                                          | Use for frontend work.                          |
+| `@designer`       | **Designer**. Visual direction — lookdev, lighting, composition, camera framing per scene spec. | Use for lookdev, lighting mood, and visual direction decisions. |
 | `@doc-syncer`     | **Doc Syncer**. Reconciles system docs with implemented change.                            | Invoked by PM or via `/sync-docs`.              |
 | `@image-reviewer` | **Visual Reviewer**. Analyzes screenshots for visual bugs.                                 | Use to check UI artifacts or report glitches.   |
 | `@runner`         | **Runner**. Executes commands and summarizes logs to artifacts.                            | Use for log-heavy builds/tests/gates.           |

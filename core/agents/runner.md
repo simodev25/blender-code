@@ -28,7 +28,7 @@ The parent should provide:
 
 - **command**: the exact shell command to run.
 - **purpose**: a 1–2 sentence goal (what success looks like).
-- **focus** (optional): what to search for in logs (e.g., “first TypeScript error”, “first failing test”, “stack trace root cause”).
+- **focus** (optional): what to search for in logs (e.g., “first bpy traceback”, “first render failure”, “stack trace root cause”).
 - **run_mode**: `foreground` (default) or `background`.
 - **workdir** (optional): working directory; default repository root.
 

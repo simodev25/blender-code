@@ -38,44 +38,63 @@
 
 ## Commands V1
 
-- `/bootstrap`
-- `/plan-change`
-- `/write-spec`
-- `/write-test-plan`
-- `/write-plan`
-- `/run-plan`
-- `/tdd`
-- `/review`
-- `/check`
-- `/check-fix`
-- `/sync-docs`
-- `/commit`
-- `/pr`
-- `/git-workflow`
+### Blender Production Workflow (10 commands)
+
+- `/analyze-blender-brief` — Analyze production brief (agent: jira-analysis)
+- `/plan-blender-change` — Generate scene implementation plan (agent: plan-writer)
+- `/write-blender-spec` — Generate scene specification (agent: spec-writer)
+- `/write-blender-validation-plan` — Generate scene validation plan (agent: test-plan-writer)
+- `/run-blender-plan` — Execute scene implementation plan (agent: coder)
+- `/blender-gap-analysis` — Analyze scene gaps (agent: gap-analysis)
+- `/review-blender-scene` — Review scene against spec (agent: reviewer)
+- `/check-blender-output` — Validate render/export output (agent: runner)
+- `/blender-verdict` — GO/NO-GO production verdict (agent: verdict)
+- `/sync-blender-docs` — Synchronize scene documentation (agent: doc-syncer)
+
+### Utility Commands
+
+- `/commit` — Create conventional commit (agent: committer)
+- `/pr` — Create/update PR (agent: pr-manager)
+- `/bootstrap` — Initialize Blender-Code in a project (agent: bootstrapper)
+- `/check-fix` — Fix scene validation failures (agent: fixer)
+- `/git-workflow` — Full git workflow pipeline
+- `/generate-project-skills` — Generate project-specific skills
+- `/extract-us-from-doc` — Extract scene briefs from documents
+- `/render-validation` — Run render validation checks
+- `/blender-validation-first` — Validation-first scene development
+- `/write-plan` — Generate/update implementation plan
 
 ## Extension V1.1
 
 - `/generate-project-skills`
-- `/test-api-e2e`
 
 ## Skills V1
 
-- `brainstorming`
-- `writing-plans`
-- `test-driven-development`
-- `systematic-debugging`
-- `requesting-code-review`
-- `receiving-code-review`
-- `verification-before-completion`
-- `dispatching-parallel-agents`
-- `finishing-a-development-branch`
 - `agent-orchestration`
+- `brainstorming`
+- `code-analysis`
+- `dispatching-parallel-agents`
+- `documentation-generation`
+- `finishing-a-development-branch`
+- `gap-analysis`
 - `git-workflow-orchestrator`
+- `receiving-code-review`
+- `refactoring`
+- `requesting-code-review`
+- `spec-generation`
+- `systematic-debugging`
 - `tdd-orchestrator`
+- `test-driven-development`
+- `test-plan-generation`
+- `us-from-document`
+- `user-story-analysis`
+- `verdict-decision`
+- `verification-before-completion`
+- `writing-plans`
 
 ## Installed Artifacts
 
-The Samourai core is installed under `.samourai/core/`. The OpenCode adapter is
+Blender-Code core framework assets are installed under `.samourai/core/`. The OpenCode adapter is
 installed under `.opencode/`.
 
 - `.opencode/agent/*.md`

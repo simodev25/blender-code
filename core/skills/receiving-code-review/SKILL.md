@@ -208,7 +208,7 @@ Reviewer: "Remove legacy code"
 
 **YAGNI (Good):**
 ```
-Reviewer: "Implement proper metrics tracking with database, date filters, CSV export"
+Reviewer: "Implement full USD pipeline with metadata tagging, versioned exports, and asset dependency graph"
 ✅ "Checked pipeline usage - nothing consumes this export variant. Remove it (YAGNI)? Or is there usage I'm missing?"
 ```
 

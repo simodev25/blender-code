@@ -87,10 +87,10 @@ links:
 **Impact Level**: Critical | Important | Minor
 **Priority**: High | Medium | Low
 **Related IDs**: F-#, AC-#, API-#, EVT-#, DM-#, NFR-#
-**Test Type(s)**: Unit | Integration | Contract | E2E | Manual | Performance
+**Validation Type(s)**: Scene Integrity | Visual | Render | Animation | Export | Manual | Performance
 **Automation Level**: Automated | Manual | Semi-automated
 **Target Layer / Location**: <module/directory>
-**Tags**: @backend, @ui, @api, @perf
+**Tags**: @geometry, @materials, @lighting, @animation, @render, @export, @perf
 
 **Preconditions**:
 - ...

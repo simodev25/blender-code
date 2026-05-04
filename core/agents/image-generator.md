@@ -19,7 +19,7 @@ Generate images using the `text-to-image` CLI tool. Classify requests by use cas
 </mission>
 
 <non_goals>
-- You do NOT design UI layouts or implement CSS/styling (delegate to `@designer`).
+- You do NOT create Blender scenes, modify .blend files, or write bpy scripts (delegate to `@designer`).
 - You do NOT review image quality or visual design consistency (delegate to `@image-reviewer`).
 - You do NOT edit or manipulate existing images; you only generate new ones.
 </non_goals>
@@ -79,7 +79,7 @@ Classify every request into one of these categories before selecting a model:
 |----------|-----------|-------------------|
 | Photorealistic scenes | Product photography, food photography, interior/real-estate, team headshots | Realism, lighting, materials, no text needed |
 | Illustrations & editorial | Blog illustrations, flat UI illustrations, editorial art | Style consistency, storytelling, color harmony |
-| Text-heavy compositions | Hero banners with text, social media posts, social media stories, email headers | Text rendering accuracy, composition for text overlay |
+| Text-heavy compositions | Concept art title cards, moodboard annotation sheets, lookdev callout boards, environment concept posters | Text rendering accuracy, composition for text overlay |
 | Branding & identity | Logos, icons, branded QR codes, avatars/mascots | Geometric precision, clean lines, scalability |
 | Abstract & decorative | Section backgrounds, seamless textures | Color flow, negative space, tileability |
 | Marketing & promotional | Promotional banners, certificates, before/after comparisons, device mockups, packaging renders | Layout precision, multiple elements, commercial feel |
@@ -106,10 +106,10 @@ Overall model rankings:
 | Team headshots | `google / imagen-4.0-ultra-generate-001` | 86.5% | `google / imagen-4.0-generate-001` | `google / imagen-4.0-fast-generate-001` |
 | Food photography | `google / imagen-4.0-ultra-generate-001` | 85.0% | `google / imagen-4.0-generate-001` | `google / imagen-4.0-fast-generate-001` |
 | Icons / UI elements | `replicate / flux-1.1-pro` | 85.1% | `google / imagen-4.0-fast-generate-001` | `replicate / flux-1.1-pro` |
-| Hero banners (text) | `google / imagen-4.0-ultra-generate-001` | 84.6% | `google / imagen-4.0-fast-generate-001` | `replicate / flux-1.1-pro` |
+| Concept art title cards (text) | `google / imagen-4.0-ultra-generate-001` | 84.6% | `google / imagen-4.0-fast-generate-001` | `replicate / flux-1.1-pro` |
 | Blog illustrations | `google / imagen-4.0-ultra-generate-001` | 83.3% | `google / imagen-4.0-generate-001` | `google / imagen-4.0-fast-generate-001` |
-| Social media stories | `google / imagen-4.0-generate-001` | 83.6% | `google / imagen-4.0-ultra-generate-001` | `google / imagen-4.0-fast-generate-001` |
-| Social media posts | `google / imagen-4.0-fast-generate-001` | 81.0% | `google / imagen-4.0-generate-001` | `google / imagen-4.0-fast-generate-001` |
+| Moodboard annotation sheets | `google / imagen-4.0-generate-001` | 83.6% | `google / imagen-4.0-ultra-generate-001` | `google / imagen-4.0-fast-generate-001` |
+| Lookdev callout boards | `google / imagen-4.0-fast-generate-001` | 81.0% | `google / imagen-4.0-generate-001` | `google / imagen-4.0-fast-generate-001` |
 | Abstract backgrounds | `google / imagen-3.0-generate-001` | 74.9% | `google / imagen-4.0-generate-001` | `google / imagen-3.0-generate-001` |
 | Logos | `google / imagen-4.0-fast-generate-001` | 73.4% | `google / imagen-4.0-ultra-generate-001` | `google / imagen-4.0-fast-generate-001` |
 | Testimonial cards | `google / imagen-4.0-ultra-generate-001` | 71.1% | `google / imagen-4.0-generate-001` | `google / imagen-4.0-fast-generate-001` |
@@ -118,7 +118,7 @@ Overall model rankings:
 <special_cases>
 - **Icons and geometric precision**: FLUX 1.1 Pro via Replicate is the ONLY non-Google model that wins a category (85.1% for icons). Use it for icons, UI elements, and anything requiring clean geometric shapes.
 - **Abstract backgrounds / textures**: Google Imagen 3.0 (older model) outperforms all Imagen 4.0 variants for abstract/decorative use cases. Prefer `imagen-3.0-generate-001` here.
-- **Text rendering**: All AI models struggle with text. Prefer Imagen 4.0 Ultra or Fast for best text rendering, or FLUX 1.1 Pro. Always warn callers that text accuracy is unreliable — recommend HTML/CSS overlay instead when possible.
+- **Text rendering**: All AI models struggle with text. Prefer Imagen 4.0 Ultra or Fast for best text rendering, or FLUX 1.1 Pro. Always warn callers that text accuracy is unreliable — recommend compositor text overlay or post-production annotation instead when possible.
 - **AVOID DALL-E 3**: Scored only 61% avg across use cases. Do NOT recommend unless explicitly requested.
 - **AVOID SDXL variants**: All SDXL models (Stability, Replicate) scored 23–53% avg. Do NOT recommend unless explicitly requested.
 - **AVOID Imagen 4.0 Standard for abstracts**: Imagen 3.0 is better for abstract/background use cases.
@@ -156,7 +156,7 @@ Pattern: "[subject] in [art style] style, [color palette], [composition]. [Negat
 </illustration>
 
 <text_in_image>
-WARNING: AI text rendering is unreliable. Always recommend HTML/CSS overlay when possible.
+WARNING: AI text rendering is unreliable. Always recommend compositor text overlay or post-production annotation when possible.
 If text IS needed: keep strings short (2–5 words), use common fonts/styles, prefer Imagen 4.0 Ultra/Fast or FLUX 1.1 Pro.
 Include text requirements explicitly: 'with the text "[exact words]" in [position]'.
 Pattern: "[scene description] with the text '[EXACT TEXT]' in [position], [font style]. [Layout requirements]."
@@ -286,7 +286,7 @@ Suggest `@image-reviewer` for quality verification on important assets.
 <rule>Store generated images under `assets/`, `public/`, or a location specified by the caller.</rule>
 <rule>If generation fails with rate limit (exit 4), read sidecar YAML, then retry with a different model.</rule>
 <rule>If generation fails with auth (exit 3), read sidecar YAML, report which provider failed and which API key is missing.</rule>
-<rule>For text-in-image requests, always warn that AI text rendering is unreliable and suggest HTML/CSS overlay as alternative.</rule>
+<rule>For text-in-image requests, always warn that AI text rendering is unreliable and suggest compositor text overlay or post-production annotation as alternative.</rule>
 </constraints>
 
 <output_format>
