@@ -1,3 +1,21 @@
+---
+id: KB-blender-camera-render
+status: Current
+created: 2026-05-04
+last_updated: 2026-05-04
+blender_version: 4.x
+owners: [engineering]
+labels: [blender, camera, render, knowledge-base]
+links:
+  related_changes: ["GH-1"]
+  feature_spec: ../../spec/features/feature-agent-blender-guidance.md
+  guide: ../../guides/using-blender-knowledge-base.md
+summary: >
+  Deterministic camera and render defaults for Blender 4.x scene setup.
+  Defines focal length presets, positioning heuristics, sensor/clipping defaults,
+  render engine rules, quality tiers, and validation standards.
+---
+
 # Blender Camera & Render Reference (Blender 4.x)
 
 ## Purpose and scope
