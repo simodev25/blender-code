@@ -1,6 +1,6 @@
 ---
 name: dispatching-parallel-agents
-description: Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
+description: Use when facing 2+ independent Blender tasks that can be worked on without shared state or sequential dependencies
 ---
 
 # Dispatching Parallel Agents
@@ -9,21 +9,21 @@ description: Use when facing 2+ independent tasks that can be worked on without 
 
 You delegate tasks to specialized agents with isolated context. By precisely crafting their instructions and context, you ensure they stay focused and succeed at their task. They should never inherit your session's context or history — you construct exactly what they need. This also preserves your own context for coordination work.
 
-When you have multiple unrelated failures (different test files, different subsystems, different bugs), investigating them sequentially wastes time. Each investigation is independent and can happen in parallel.
+When you have multiple unrelated Blender failures (different validation files, different scene subsystems, different bugs), investigating sequentially wastes time. Independent investigations can happen in parallel.
 
 **Core principle:** Dispatch one agent per independent problem domain. Let them work concurrently.
 
 ## Inputs
 
-- A set of issues/failures to investigate or fix
+- A set of Blender issues/failures to investigate or fix
 - Scope boundaries for each independent domain
-- Constraints per domain (files, components, or behaviors to avoid changing)
+- Constraints per domain (files, collections, assets, or behaviors to avoid changing)
 - Expected deliverables from each agent run
 
 ## Outputs
 
 - Parallel agent task dispatches with isolated scopes
-- Per-domain summaries of root cause, changes, and validation status
+- Per-domain summaries of root cause, changes, and validation/render/export status
 - Integrated decision on whether fixes can be merged safely
 
 ## Output Format
@@ -52,8 +52,8 @@ digraph when_to_use {
 ```
 
 **Use when:**
-- 3+ test files failing with different root causes
-- Multiple subsystems broken independently
+- 3+ validation files failing with different root causes
+- Multiple scene subsystems broken independently (materials, lighting, rig, export)
 - Each problem can be understood without context from others
 - No shared state between investigations
 
@@ -67,27 +67,28 @@ digraph when_to_use {
 ### 1. Identify Independent Domains
 
 Group failures by what's broken:
-- File A tests: Tool approval flow
-- File B tests: Batch completion behavior
-- File C tests: Abort functionality
+- File A validations: Material assignment integrity
+- File B validations: Camera path/frame-range correctness
+- File C validations: GLTF export contract
 
-Each domain is independent - fixing tool approval doesn't affect abort tests.
+Each domain is independent - fixing material slots shouldn't affect export schema checks.
 
 ### 2. Create Focused Agent Tasks
 
 Each agent gets:
-- **Specific scope:** One test file or subsystem
-- **Clear goal:** Make these tests pass
+- **Specific scope:** One validation file or subsystem
+- **Clear goal:** Make these validations pass
 - **Constraints:** Don't change other code
+- **Constraints:** Don't change unrelated scene/asset domains
 - **Expected output:** Summary of what you found and fixed
 
 ### 3. Dispatch in Parallel
 
 ```typescript
 // In Claude Code / AI environment
-Task("Fix agent-tool-abort.test.ts failures")
-Task("Fix batch-completion-behavior.test.ts failures")
-Task("Fix tool-approval-race-conditions.test.ts failures")
+Task("Fix material-integrity validation failures")
+Task("Fix camera-timeline validation failures")
+Task("Fix gltf-export contract validation failures")
 // All three run concurrently
 ```
 
@@ -109,20 +110,20 @@ Good agent prompts are:
 ```markdown
 Fix the 3 failing tests in src/agents/agent-tool-abort.test.ts:
 
-1. "should abort tool with partial output capture" - expects 'interrupted at' in message
-2. "should handle mixed completed and aborted tools" - fast tool aborted instead of completed
-3. "should properly track pendingToolCount" - expects 3 results but gets 0
+1. "should enforce required hero material slots" - expected MAT_Hero_Body missing
+2. "should keep camera path within frame range" - keyframe exceeds shot end
+3. "should export required node metadata" - expects 3 metadata fields but gets 0
 
-These are timing/race condition issues. Your task:
+These appear to be independent Blender validation issues. Your task:
 
-1. Read the test file and understand what each test verifies
-2. Identify root cause - timing issues or actual bugs?
+1. Read the validation file and understand what each check verifies
+2. Identify root cause - scene setup issue, script bug, or expectation mismatch?
 3. Fix by:
-   - Replacing arbitrary timeouts with event-based waiting
-   - Fixing bugs in abort implementation if found
-   - Adjusting test expectations if testing changed behavior
+   - Correcting scene/script logic where needed
+   - Replacing brittle waits with condition-based checks if async involved
+   - Adjusting validation expectations only if requirements changed
 
-Do NOT just increase timeouts - find the real issue.
+Do NOT hide failures with broad exceptions or disabled checks.
 
 Return: Summary of what you found and what you fixed.
 ```
@@ -150,26 +151,26 @@ Return: Summary of what you found and what you fixed.
 
 ## Real Example from Session
 
-**Scenario:** 6 test failures across 3 files after major refactoring
+**Scenario:** 6 Blender validation failures across 3 files after scene refactor
 
 **Failures:**
-- agent-tool-abort.test.ts: 3 failures (timing issues)
-- batch-completion-behavior.test.ts: 2 failures (tools not executing)
-- tool-approval-race-conditions.test.ts: 1 failure (execution count = 0)
+- materials-integrity.test.py: 3 failures (slot mapping issues)
+- camera-timeline.test.py: 2 failures (range/keyframe issues)
+- export-contract.test.py: 1 failure (metadata missing)
 
-**Decision:** Independent domains - abort logic separate from batch completion separate from race conditions
+**Decision:** Independent domains - materials, camera timeline, and export contract are separate
 
 **Dispatch:**
 ```
-Agent 1 → Fix agent-tool-abort.test.ts
-Agent 2 → Fix batch-completion-behavior.test.ts
-Agent 3 → Fix tool-approval-race-conditions.test.ts
+Agent 1 → Fix materials-integrity validations
+Agent 2 → Fix camera-timeline validations
+Agent 3 → Fix export-contract validations
 ```
 
 **Results:**
-- Agent 1: Replaced timeouts with event-based waiting
-- Agent 2: Fixed event structure bug (threadId in wrong place)
-- Agent 3: Added wait for async tool execution to complete
+- Agent 1: Corrected material slot assignment logic
+- Agent 2: Fixed keyframe clamping by shot frame range
+- Agent 3: Restored required export metadata mapping
 
 **Integration:** All fixes independent, no conflicts, full suite green
 

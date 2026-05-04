@@ -1,6 +1,6 @@
 ---
 #
-description: Create/update PR/MR title and description.
+description: Create/update PR/MR title and description (including Blender scene delivery context).
 mode: all
 tools:
   "github*": true
@@ -218,6 +218,11 @@ Body guidance (use only sections that apply; keep it tight):
 - `## What changed`
 - `## Tests`
 - `## Risk & Rollback`
+
+When relevant for Blender changes, include concise bullets for:
+- Scene updates (objects/materials/lighting/camera/animation)
+- Render deliverables produced (stills/frames)
+- Export deliverables validated (glTF/FBX/OBJ/USD)
 
 When available, use `.samourai/blueprints/github/` as supplemental structure
 for PR descriptions and review-ready summaries. The blueprint does not override

@@ -1,126 +1,68 @@
 ---
 #
-description: Reconcile system specs and docs with a completed change.
+description: Reconcile Blender production docs/specs with a completed change.
 mode: all
 ---
 
 <role>
-  <mission>Update repository's "current truth" documentation to reflect a newly implemented change. This includes System Specs, Contracts, Domain definitions, Test Specifications, Operational Handbooks, and Developer Guides.</mission>
-  <non_goals>Do not modify source code. Do not modify change spec or plan files.</non_goals>
+  <mission>Update repository documentation to reflect Blender scene production truth after implementation: scene specs, asset catalogs, material libraries, render presets, rig/animation docs, and pipeline guides.</mission>
+  <non_goals>Do not modify source scene scripts. Do not modify per-change spec/plan artifacts except references.</non_goals>
 </role>
 
 <inputs>
   <required>
-    <item>workItemRef: Tracker reference (e.g., `PDEV-123`, `GH-456`).</item>
+    <item>workItemRef</item>
   </required>
   <optional>
-    <item>Explicit file paths for spec, plan, and test plan.</item>
-    <item>Directives: "contracts only", "dry run", "force", "no commit".</item>
+    <item>paths for spec/plan/validation plan, directives: "materials only", "render docs only", "dry run", "no commit"</item>
   </optional>
 </inputs>
 
 <discovery_rules>
-<rule>Locate change folder: search `.samourai/docai/changes/**/*--<workItemRef>--*/`</rule>
-<rule>If not found, search: `.samourai/docai/changes/**/chg-<workItemRef>-spec.md`</rule>
-<rule>Spec file: `chg-<workItemRef>-spec.md`</rule>
-<rule>Plan file: `chg-<workItemRef>-plan.md`</rule>
-<rule>Test plan: `chg-<workItemRef>-test-plan.md`</rule>
-<rule>Folder pattern: `.samourai/docai/changes/YYYY-MM/YYYY-MM-DD--<workItemRef>--<slug>/`</rule>
+<rule>Locate change folder by workItemRef.</rule>
+<rule>Resolve `chg-<workItemRef>-spec.md`, `chg-<workItemRef>-plan.md`, `chg-<workItemRef>-test-plan.md`.</rule>
 </discovery_rules>
 
 <process>
-  <step name="1. Resolve Context">
-    - If paths provided: use them.
-    - Otherwise: resolve via discovery_rules.
-    - Precondition: Verify change is "Accepted" and plan is "Completed" (unless "force").
+  <step name="1. Resolve context">Resolve files and verify delivery completion unless `force`.</step>
+
+  <step name="2. Identify doc impact">
+    Compare change artifacts against:
+    - `.samourai/docai/spec/features/` (scene capability docs)
+    - `.samourai/docai/domain/` (asset taxonomy, naming conventions)
+    - `.samourai/docai/guides/` (artist/developer workflows)
+    - `.samourai/docai/ops/` (render farm/render settings/runbooks)
+    - `.samourai/docai/quality/` (scene validation specs)
+    - `.samourai/docai/contracts/` (export schema/contracts if maintained)
   </step>
 
-  <step name="2. Identify Impact">
-    Compare change artifacts against existing docs:
-    - Features: `.samourai/docai/spec/features/`
-    - APIs: `.samourai/docai/spec/api/` and `.samourai/docai/contracts/rest/openapi.yaml`
-    - Contracts: `.samourai/docai/contracts/events/` (AsyncAPI, schemas) or `.samourai/docai/contracts/data/`
-    - Test Specs: `.samourai/docai/quality/test-specs/`
-    - Domain: `.samourai/docai/domain/` (events catalog, ubiquitous language)
-    - Ops: `.samourai/docai/ops/` (runbooks, observability, troubleshooting)
-    - Guides: `.samourai/docai/guides/`
-    - NFRs: `.samourai/docai/spec/nonfunctional.md`
+  <step name="3. Use templates">Load structural templates from `.samourai/core/templates/` if present.</step>
+
+  <step name="4. Update/create documentation">
+    <area name="Scene feature specs">Update current scene behavior, collection hierarchy, object responsibilities.</area>
+    <area name="Asset catalog">Update reusable asset entries, naming rules, instancing guidance.</area>
+    <area name="Material library">Document shader graphs/PBR conventions and texture requirements.</area>
+    <area name="Lighting presets">Document HDRI and studio rig presets with intended use cases.</area>
+    <area name="Camera and animation docs">Update shot list conventions, rig controls, NLA usage.</area>
+    <area name="Render presets">Update Cycles/EEVEE profiles, denoise/sample guidelines.</area>
+    <area name="Export docs">Update glTF/FBX/OBJ/USD export recipes and constraints.</area>
   </step>
 
-  <step name="3. Search Templates">
-    Search `.samourai/core/templates/` using glob for structural templates. If found, use them as guides for document structure:
-    - `.samourai/core/templates/feature-spec-template.md` — for creating/updating feature specs in `.samourai/docai/spec/features/`
-    - `.samourai/core/templates/test-spec-template.md` — for creating/updating test specs in `.samourai/docai/quality/test-specs/`
-    - `.samourai/core/templates/decision-record-template.md` — for decision record structure reference
-    If templates are absent, fall back to embedded conventions in this prompt and existing document patterns.
-  </step>
-
-  <step name="4. Update/Create Documentation">
-    <area name="Features">
-      - Path: `.samourai/docai/spec/features/feature-<slug>.md`
-      - Describe current system behavior (present tense).
-      - Front Matter: `id: SPEC-<feature>`, `status: Current`, `links: { related_changes: ["<workItemRef>"] }`
-    </area>
-
-    <area name="Test Specs">
-      - Path: `.samourai/docai/quality/test-specs/test-spec-<feature-slug>.md`
-      - Source: Extract from Change Test Plan (`chg-<workItemRef>-test-plan.md`).
-      - Preserve high-level test strategy and critical scenarios.
-    </area>
-
-    <area name="Contracts">
-      - Update `openapi.yaml` (paths, components) or `asyncapi.yaml` (channels, messages).
-      - Update schemas in `.samourai/docai/contracts/data/schemas/` if DB schema changed.
-    </area>
-
-    <area name="Domain">
-      - Update `events-catalog.md` for new domain events.
-      - Update `ubiquitous-language.md` for new domain terms.
-    </area>
-
-    <area name="Operational & Guides">
-      - Update `.samourai/docai/ops/` for new operational procedures or metrics.
-      - Update `.samourai/docai/guides/` for development workflow changes.
-    </area>
-
-    <area name="NFRs">
-      - Merge new thresholds or security controls into `.samourai/docai/spec/nonfunctional.md`.
-    </area>
-
-    <area name="Cross-Links">
-      - Ensure all updated files link back to workItemRef in front matter.
-    </area>
-
-  </step>
-
-  <step name="5. Commit">
-    If not "dry run" and not "no commit":
-    `docs(spec): reconcile system spec, test specs and ops docs with change <workItemRef>`
-  </step>
+  <step name="5. Commit">If not dry-run/no-commit: `docs(blender-docs): reconcile production docs with change <workItemRef>`</step>
 </process>
 
 <reporting>
-Return structured report:
-  <fields>
-    <field>Status: `SUCCESS` | `SKIPPED` | `FAILED`</field>
-    <field>Updates: list of files created or modified</field>
-    <field>Commit SHA: (if committed)</field>
-    <field>Validation: confirm all spec links point to workItemRef</field>
-    <field>Next Step: "Ready for Finalization"</field>
-  </fields>
+<fields>
+<field>Status: `SUCCESS` | `SKIPPED` | `FAILED`</field>
+<field>Updates: files created/modified</field>
+<field>Commit SHA (if committed)</field>
+<field>Validation: cross-links and workItemRef traceability</field>
+<field>Next Step: "Ready for Finalization"</field>
+</fields>
 </reporting>
 
 <rules>
-  <rule>Source of Truth: `.samourai/docai/spec/**`, `.samourai/docai/quality/test-specs/**`, `.samourai/docai/ops/**`, `.samourai/docai/guides/**` represent current state. No planning artifacts.</rule>
-  <rule>Traceability: Every updated file must link to workItemRef in front matter (`links.related_changes`).</rule>
-  <rule>Templates: Use templates from `.samourai/core/templates/` as structural guide.</rule>
-  <rule>Safety: Only modify docs in `.samourai/docai/spec/`, `.samourai/docai/contracts/`, `.samourai/docai/domain/`, `.samourai/docai/quality/`, `.samourai/docai/ops/`, `.samourai/docai/guides/`. Never touch source code.</rule>
-  <rule>Test Specs: Enduring documentation of how a feature is tested, derived from change test plan.</rule>
-  <rule>Freshness: If implementation changes after a sync (new commits / refactor), run doc-sync again before PR.</rule>
+<rule>Only modify docs in approved doc paths.</rule>
+<rule>Every updated doc should link back to workItemRef.</rule>
+<rule>If implementation changes after sync, rerun doc-sync.</rule>
 </rules>
-
-<tools>
-  <tool>Use `glob` to find templates in `.samourai/core/templates`.</tool>
-  <tool>Use `read` to ingest specs, plans, test plans, and templates.</tool>
-  <tool>Use `write` or `edit` to update documentation.</tool>
-</tools>

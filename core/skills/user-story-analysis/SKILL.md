@@ -1,65 +1,75 @@
 ---
 name: user-story-analysis
-description: Use when analyzing user stories for completeness, consistency, and readiness before specification
+description: Use when analyzing Blender production briefs for completeness, consistency, and readiness before scene specification
 ---
 
-# User Story Analysis
+# Blender Brief Analysis
 
 ## Overview
 
-Systematically analyze user stories to ensure they are complete, consistent, testable, and ready for specification. Identifies gaps, ambiguities, and missing acceptance criteria before development begins.
+Systematically analyze Blender production briefs to ensure they are complete, consistent, testable, and ready for scene specification. Identify gaps, ambiguities, and missing acceptance criteria before production starts.
 
 ## Objective
 
-Transform raw or incomplete user stories into well-structured, actionable requirements with clear acceptance criteria, identified edge cases, and explicit scope boundaries.
+Transform raw or incomplete creative briefs into well-structured, actionable scene requirements with clear acceptance criteria, identified risks, and explicit scope boundaries.
 
 ## Inputs
 
-- User story text (title, description, acceptance criteria if any)
-- Related tickets or epic context (optional)
-- System specification for cross-referencing (optional: `.samourai/docai/spec/**`)
+- Blender brief text (title, concept, constraints, acceptance notes)
+- Related ticket/sequence/shot context (optional)
+- Existing system/scene spec for cross-referencing (optional: `.samourai/docai/spec/**`)
 
 ## Outputs
 
 - Structured analysis report with completeness score
 - List of missing or ambiguous elements
-- Suggested acceptance criteria (if missing)
-- Questions for the product owner
+- Suggested scene acceptance criteria (if missing)
+- Questions for the art lead / producer
 - Risk and dependency assessment
 
 ## Steps
 
-1. **Parse the user story** — Extract: role, goal, benefit (As a... I want... So that...)
-2. **Assess completeness** — Check for: problem statement, user perspective, AC, scope, dependencies
-3. **Evaluate acceptance criteria** — Are they specific, measurable, achievable, relevant, testable (SMART)?
-4. **Cross-reference** — Check against system spec and related tickets for contradictions
-5. **Identify edge cases** — What happens on error? Empty input? Concurrent access? Boundary values?
-6. **Extract non-functional requirements** — Performance, security, accessibility implications
-7. **Generate questions** — Specific, actionable questions for ambiguous or missing elements
+1. **Parse the brief** — Extract concept, mood, deliverables, timeline
+2. **Assess completeness** — Check for: object list, materials, lighting, camera, animation, render/export specs
+3. **Evaluate acceptance criteria** — Are they specific, measurable, and testable in Blender output?
+4. **Cross-reference** — Compare with existing specs and sequence continuity constraints
+5. **Identify edge cases** — Missing assets, heavy sims, inconsistent scale, unsupported formats
+6. **Extract technical requirements** — Render engine, frame rate, resolution, color management, performance limits
+7. **Generate questions** — Specific, actionable questions for unclear artistic/technical points
 8. **Produce report** — Structured output with score, findings, and recommendations
 
 ## Output Format
 
 ```markdown
-## User Story Analysis
+## Blender Brief Analysis
 
-**Story**: <reference> — <title>
+**Brief**: <reference> — <title>
 **Completeness**: X/10
 
 ### Structure
-- Role: ✅ / ❌ (who)
-- Goal: ✅ / ❌ (what)  
-- Benefit: ✅ / ❌ (why)
+- Scene objective: ✅ / ❌
+- Visual style target: ✅ / ❌
+- Delivery output target: ✅ / ❌
+
+### Production Requirements Assessment
+| Area | Defined | Testable | Issues |
+|------|---------|----------|--------|
+| Objects/Assets | ✅ | ✅ | Missing secondary prop list |
+| Materials | ⚠️ | ⚠️ | No texture resolution targets |
+| Lighting | ✅ | ✅ | HDRI source not specified |
+| Camera | ⚠️ | ⚠️ | Lens/focal length ambiguous |
+| Animation | ❌ | ❌ | Timeline undefined |
+| Render/Export | ✅ | ✅ | Codec decision pending |
 
 ### Acceptance Criteria Assessment
 | AC # | Text | Testable | Complete | Issues |
 |------|------|----------|----------|--------|
-| 1 | ... | ✅ | ⚠️ | Missing boundary |
+| 1 | ... | ✅ | ⚠️ | Missing frame-range boundary |
 
 ### Missing Elements
 1. <what is missing and why it matters>
 
-### Questions for Product Owner
+### Questions for Art Lead / Producer
 1. <specific question>
 
 ### Suggested Improvements
@@ -72,18 +82,18 @@ READY / NEEDS REFINEMENT / BLOCKED
 ## Constraints
 
 - Never invent requirements — only surface what is missing or ambiguous
-- Always cross-reference against existing system specification when available
-- Questions must be specific enough for a product owner to answer in one sentence
-- Do not suggest implementation approaches — stay requirement-focused
+- Always cross-reference against existing scene/system specification when available
+- Questions must be specific enough for art/production stakeholders to answer quickly
+- Do not prescribe implementation details — stay requirement-focused
 
 ## Examples
 
-**Input**: "As a user, I want to search products"
-**Output flags**: Missing benefit (why?), no acceptance criteria, no error handling, no performance requirements, ambiguous scope (what fields? full-text? filters?)
+**Input**: "Create a cinematic warehouse shot with dramatic mood"
+**Output flags**: Missing object list, no material specs, undefined key/fill/rim strategy, no camera lens/fps/frame range, no render output format.
 
 ## Acceptance Criteria
 
 - Every analyzed story has a completeness score
-- All missing SMART criteria are identified
+- All missing critical production criteria are identified
 - Questions are specific and actionable (not "please clarify")
-- Cross-reference with system spec is performed when available
+- Cross-reference with scene/system specs is performed when available

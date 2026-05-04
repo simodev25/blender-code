@@ -1,16 +1,16 @@
 ---
 #
-description: Extract structured user stories from business documents
+description: Extract structured Blender scene briefs from production documents
 agent: jira-analysis
 subtask: true
 ---
 
 <purpose>
-Extract structured user stories from unstructured business documents (requirements documents, meeting notes, product briefs, specifications).
+Extract structured Blender scene briefs from unstructured documents (creative briefs, storyboard notes, production specs, meeting notes).
 
 User invocation: `/extract-us-from-doc <file_path_or_pasted_content>`
 
-Transforms prose requirements into well-formed user stories with acceptance criteria, traceability to source sections, and flagged ambiguities.
+Transforms prose requirements into scene-brief requirements with acceptance criteria, traceability to source sections, and flagged ambiguities.
 </purpose>
 
 <inputs>
@@ -33,9 +33,14 @@ Transforms prose requirements into well-formed user stories with acceptance crit
 2. Load the `us-from-document` skill
 3. Parse document structure (sections, headings, bullet points)
 4. Identify explicit and implicit requirements
-5. Group related requirements into user stories
-6. Structure each story: As a [role], I want [goal], so that [benefit]
-7. Define testable acceptance criteria for each story
+5. Group related requirements into Blender scene brief sections:
+   - objects/assets
+   - materials/textures
+   - lighting/look-dev
+   - camera/shot list
+   - animation/timeline
+   - render/output/export constraints
+6. Define testable acceptance criteria for each section
 8. Cross-reference with existing backlog if provided
 9. Flag ambiguities and contradictions with specific questions
 10. Generate output with traceability to source sections
@@ -43,11 +48,11 @@ Transforms prose requirements into well-formed user stories with acceptance crit
 
 <output>
 After successful execution:
-- Number of stories extracted
-- Structured user stories with AC
-- Traceability: source section → user story
+- Number of scene brief requirements extracted
+- Structured Blender brief sections with AC
+- Traceability: source section → scene requirement
 - Ambiguities and questions list
-- Suggested priority for each story
+- Suggested priority for each requirement set
 </output>
 
 <constraints>

@@ -1,5 +1,5 @@
 ---
-description: Analyze the current repository and generate a small set of high-value project-specific skills.
+description: Analyze the current repository and generate high-value Blender production project skills.
 subtask: false
 ---
 
@@ -9,7 +9,7 @@ Create project-specific OpenCode skills in `.opencode/skills/project/` from conc
 This command extends the V1 kit incrementally:
 - it complements generic skills already in `.opencode/skills/*`,
 - it does not change the global delivery architecture,
-- it keeps generation small, concrete, and directly usable.
+- it keeps generation small, concrete, and directly usable for Blender production workflows.
 </purpose>
 
 <command>
@@ -20,9 +20,9 @@ Examples:
   /generate-project-skills
   /generate-project-skills dry run
   /generate-project-skills max=2
-  /generate-project-skills domain=backend max=3 focus=test,debug
-  /generate-project-skills domain=frontend max=3 focus=review,build
-  /generate-project-skills domain=ci refresh
+  /generate-project-skills domain=scene max=3 focus=review,debug
+  /generate-project-skills domain=render max=3 focus=run,test
+  /generate-project-skills domain=pipeline refresh
 </command>
 
 <inputs>
@@ -31,8 +31,8 @@ Examples:
     - `dry run` | `preview only`: analyze and propose only, no file writes.
     - `refresh`: allow overwriting existing files in `.opencode/skills/project/**`.
     - `max=<n>`: number of skills to generate in this pass, clamped to 1..3 (default: 3).
-    - `domain=<name>`: optional project domain for large repositories; kebab-case output folder, e.g. `backend`, `frontend`, `ci`, `security`, `data`.
-    - `focus=<csv>`: optional priority hints among `run,test,architecture,build,review,debug,migration,ci`.
+    - `domain=<name>`: optional project domain for large repositories; kebab-case output folder, e.g. `scene`, `materials`, `lighting`, `animation`, `render`, `export`, `pipeline`.
+    - `focus=<csv>`: optional priority hints among `run,validate,render,export,review,debug,optimization,pipeline`.
   </item>
 </inputs>
 
@@ -57,7 +57,7 @@ Use only repository-local, high-signal sources:
 - `package.json`
 - `pyproject.toml`
 - CI configs (`.github/workflows/**`, `.gitlab-ci.yml`, etc.)
-- visible tree conventions (`src/`, `app/`, `tests/`, `services/`, `infra/`, etc.)
+- visible tree conventions (`assets/`, `scenes/`, `renders/`, `exports/`, `scripts/`, `tools/`, etc.)
 - project rules (`.samourai/AGENTS.md`, root `AGENTS.md`, governance files)
 </analysis_sources>
 
@@ -85,8 +85,8 @@ Generate FEW skills with HIGH value:
    - If evidence is weak, skip the skill.
 
 3. Priority order:
-   - Commands that unblock everyday work first (`run`, `test`, `build`, `ci`).
-   - Then local architecture/review/debug conventions.
+    - Commands that unblock everyday Blender work first (`validate`, `render`, `export`, `pipeline`).
+    - Then local scene architecture/review/debug conventions.
 
 4. Anti-vagueness:
    - No generic advice detached from this repository.

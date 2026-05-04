@@ -1,22 +1,22 @@
-# Testing Blueprint
+# Validation Blueprint
 
 ## Role
 
-This blueprint produces a clear test plan tied to acceptance criteria and risks.
+This blueprint produces a Blender scene validation plan tied to acceptance criteria, visual quality goals, and production risks.
 
 ## When To Use
 
-- Before implementing a feature.
-- To cover a bug fix.
-- To document expected manual and automated tests.
+- Before implementing or changing a scene.
+- To validate a fix in rendering, materials, rigging, or lighting.
+- To document manual and scripted validation steps.
 
 ## Expected Files
 
-- `test.blueprint.yaml`: test-plan contract.
-- `test-plan.template.md`: test-plan template.
+- `test.blueprint.yaml`: validation-plan contract.
+- `test-plan.template.md`: validation-plan template.
 
 ## Minimal Example
 
 ```text
-Generate a test plan for ticket GH-123 with unit and E2E tests.
+Generate a validation plan for GH-123 hero environment scene with lighting and render checks.
 ```

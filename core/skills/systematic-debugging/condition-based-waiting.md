@@ -1,6 +1,6 @@
 # Condition-Based Waiting
 
-Reliable patterns for asynchronous conditions without brittle sleeps.
+Reliable patterns for asynchronous Blender conditions without brittle sleeps.
 
 ## Polling vs Event-Driven
 
@@ -11,9 +11,9 @@ Use when no event source exists.
 - Cap total wait time with timeout
 
 ### Event-Driven
-Use when signals are available (webhooks, callbacks, queue messages).
+Use when Blender signals are available (handlers, depsgraph updates, operator callbacks).
 - Subscribe once and react to state changes
-- Prefer correlation IDs to match events to requests
+- Prefer stable identifiers (object names, datablock IDs, frame markers)
 - Add fallback polling for missed events in critical paths
 
 ## Timeout Strategies
@@ -23,7 +23,7 @@ Always define time boundaries:
 - **Overall timeout:** hard cap for full workflow
 - **Grace timeout:** short buffer before cleanup/cancel
 
-Timeout values should reflect real latency budgets, not guesses.
+Timeout values should reflect real Blender operation budgets, not guesses.
 
 ## Retry with Backoff
 
@@ -36,7 +36,7 @@ Example schedule: 200ms, 400ms, 800ms, 1600ms (+ jitter).
 
 ## Circuit Breaker Pattern
 
-Protect downstream services from overload:
+Protect downstream Blender/pipeline operations from overload:
 - **Closed:** requests pass normally
 - **Open:** failures exceed threshold, fast-fail immediately
 - **Half-open:** limited probes to test recovery
@@ -49,4 +49,4 @@ Pair with metrics to observe open/close transitions.
 - Timeouts defined at operation and workflow level
 - Retries bounded and jittered
 - Permanent errors short-circuit retries
-- Circuit breaker used for unstable dependencies
+- Circuit breaker used for unstable dependencies (network storage, render farm, external exporter)

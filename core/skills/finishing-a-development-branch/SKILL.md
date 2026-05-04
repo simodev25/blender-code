@@ -1,20 +1,20 @@
 ---
 name: finishing-a-development-branch
-description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup
+description: Use when Blender implementation is complete, validations pass, and you need to decide how to integrate scene work - guides completion with structured options for merge, PR, or cleanup
 ---
 
 # Finishing a Development Branch
 
 ## Overview
 
-Guide completion of development work by presenting clear options and handling chosen workflow.
+Guide completion of Blender production work by presenting clear options and handling the chosen workflow.
 
-**Core principle:** Verify tests → Present options → Execute choice → Clean up.
+**Core principle:** Verify validations → Present options → Execute choice → Clean up.
 
 ## Inputs
 
 - Current branch state (branch name, divergence, working tree status)
-- Verification evidence (test command and latest results)
+- Verification evidence (validation command and latest results)
 - Base branch target for integration
 - User-selected completion option (merge, PR, keep, discard)
 
@@ -33,27 +33,27 @@ Guide completion of development work by presenting clear options and handling ch
 
 ## The Process
 
-### Step 1: Verify Tests
+### Step 1: Verify Validation Gates
 
-**Before presenting options, verify tests pass:**
+**Before presenting options, verify validations pass:**
 
 ```bash
-# Run project's test suite
-npm test / cargo test / pytest / go test ./...
+# Run project's required Blender validation checks
+python -m pytest tests/blender -v
 ```
 
-**If tests fail:**
+**If validations fail:**
 ```
-Tests failing (<N> failures). Must fix before completing:
+Validations failing (<N> failures). Must fix before completing:
 
 [Show failures]
 
-Cannot proceed with merge/PR until tests pass.
+Cannot proceed with merge/PR until validations pass.
 ```
 
 Stop. Don't proceed to Step 2.
 
-**If tests pass:** Continue to Step 2.
+**If validations pass:** Continue to Step 2.
 
 ### Step 2: Determine Base Branch
 
@@ -95,8 +95,8 @@ git pull
 # Merge feature branch
 git merge <feature-branch>
 
-# Verify tests on merged result
-<test command>
+# Verify validations on merged result
+<validation command>
 
 # If tests pass
 git branch -d <feature-branch>
@@ -113,10 +113,10 @@ git push -u origin <feature-branch>
 # Create PR
 gh pr create --title "<title>" --body "$(cat <<'EOF'
 ## Summary
-<2-3 bullets of what changed>
+<2-3 bullets of Blender scene/script changes>
 
 ## Test Plan
-- [ ] <verification steps>
+- [ ] <validation steps>
 EOF
 )"
 ```
@@ -180,7 +180,7 @@ git worktree remove <worktree-path>
 
 **Skipping test verification**
 - **Problem:** Merge broken code, create failing PR
-- **Fix:** Always verify tests before offering options
+- **Fix:** Always verify validations before offering options
 
 **Open-ended questions**
 - **Problem:** "What should I do next?" → ambiguous
@@ -197,13 +197,13 @@ git worktree remove <worktree-path>
 ## Red Flags
 
 **Never:**
-- Proceed with failing tests
-- Merge without verifying tests on result
+- Proceed with failing validations
+- Merge without verifying validations on result
 - Delete work without confirmation
 - Force-push without explicit request
 
 **Always:**
-- Verify tests before offering options
+- Verify validations before offering options
 - Present exactly 4 options
 - Get typed confirmation for Option 4
 - Clean up worktree for Options 1 & 4 only
@@ -220,6 +220,7 @@ git worktree remove <worktree-path>
 ## Acceptance Criteria
 
 - Tests were verified before options were presented
+- Blender validations were verified before options were presented
 - Exactly the four documented options were presented to the user
 - Only the chosen option was executed, with required confirmation for discard
 - Final branch/worktree state was reported clearly and matches executed workflow

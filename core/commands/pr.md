@@ -5,7 +5,13 @@ agent: pr-manager
 subtask: true
 ---
 
-<purpose>Trigger the @pr-manager agent to create/update the PR/MR for the current branch (writes `.samourai/tmpai/pr/<branch>/description.md`).</purpose>
+<purpose>Trigger the @pr-manager agent to create/update the PR/MR for the current branch with Blender production context (writes `.samourai/tmpai/pr/<branch>/description.md`).</purpose>
+
+<examples>
+- PR title: `feat(scene): establish cinematic warehouse lighting`
+- PR title: `fix(animation): smooth camera easing on product flythrough`
+- PR summary should include: scene scope, render checks, export validation, and visual QA notes.
+</examples>
 
 <inputs>
   <optional>

@@ -6,7 +6,7 @@ subtask: true
 ---
 
 <purpose>
-Produce (or update) a fully structured IMPLEMENTATION PLAN from the canonical CHANGE SPECIFICATION.
+Produce (or update) a Blender production IMPLEMENTATION PLAN from the canonical Blender scene specification.
 
 User invocation: `/write-plan <workItemRef>`
 
@@ -46,8 +46,15 @@ Files:
 3. Extract slug, type, owners, etc. from spec front matter
 4. Read `.samourai/ai/agent/project-profile.md` when present and pass it to `@plan-writer`.
 5. Checkout/create branch
-6. Delegate to `@plan-writer` agent (it has full template, project profile policy, and rules)
-7. Report: path to created plan, project profile applied, next step: `/write-test-plan <workItemRef>` or `/run-plan <workItemRef>`
+6. Delegate to `@plan-writer` to generate Blender-focused phases:
+   - geometry/object creation
+   - materials/shading
+   - lighting/look-dev
+   - camera/shot setup
+   - animation/timeline
+   - render optimization
+   - export packaging
+7. Report: path to created plan, project profile applied, next step: `/write-blender-validation-plan <workItemRef>` or `/run-blender-plan <workItemRef>`
 </process>
 
 <output>
@@ -55,7 +62,7 @@ After successful execution:
 - Created/updated file path
 - Branch name
 - Project profile applied: mode/modifiers used, or `none` if absent
-- Recommendation: "Run `/write-test-plan <workItemRef>` to generate the test plan, or `/run-plan <workItemRef>` to begin execution"
+- Recommendation: "Run `/write-blender-validation-plan <workItemRef>` to generate the validation plan, or `/run-blender-plan <workItemRef>` to begin execution"
 </output>
 
 <constraints>

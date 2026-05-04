@@ -9,13 +9,18 @@
 - <change_1>
 - <change_2>
 
-## Tests
+## Scene Validation
 
 ```bash
-<test_command>
+<validation_command_or_manual_review_steps>
 ```
 
 Result: <result>
+
+## Visual Evidence
+
+- Before: <image_or_turntable_reference>
+- After: <image_or_turntable_reference>
 
 ## Risks
 
@@ -24,6 +29,7 @@ Result: <result>
 ## Checklist
 
 - [ ] No secret was added.
-- [ ] Relevant tests passed.
+- [ ] Relevant scene validations passed.
+- [ ] Geometry/material/lighting/animation review was completed.
 - [ ] Useful documentation is updated.
 - [ ] Any external GitHub action was approved by a human.

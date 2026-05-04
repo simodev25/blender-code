@@ -1,20 +1,20 @@
 ---
 name: receiving-code-review
-description: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation
+description: Use when receiving scene review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation
 ---
 
-# Code Review Reception
+# Scene Review Feedback Reception
 
 ## Overview
 
-Code review requires technical evaluation, not emotional performance.
+Scene review requires technical and artistic evaluation, not emotional performance.
 
-**Core principle:** Verify before implementing. Ask before assuming. Technical correctness over social comfort.
+**Core principle:** Verify before implementing. Ask before assuming. Technical/artistic correctness over social comfort.
 
 ## Inputs
 
 - Review feedback items (human partner and/or external reviewers)
-- Current implementation context (code, tests, constraints)
+- Current implementation context (scene files, scripts, validations, constraints)
 - Clarifications for any ambiguous review comments
 - Architectural or product decisions that may override suggestions
 
@@ -22,7 +22,7 @@ Code review requires technical evaluation, not emotional performance.
 
 - Technically grounded response plan per review item
 - Implemented fixes (or explicit pushback) backed by codebase evidence
-- Verification evidence showing changes are correct and non-regressive
+- Verification evidence showing scene/script changes are correct and non-regressive
 
 ## Output Format
 
@@ -33,12 +33,12 @@ Code review requires technical evaluation, not emotional performance.
 ## The Response Pattern
 
 ```
-WHEN receiving code review feedback:
+WHEN receiving scene review feedback:
 
 1. READ: Complete feedback without reacting
 2. UNDERSTAND: Restate requirement in own words (or ask)
 3. VERIFY: Check against codebase reality
-4. EVALUATE: Technically sound for THIS codebase?
+4. EVALUATE: Technically/artistically sound for THIS Blender project?
 5. RESPOND: Technical acknowledgment or reasoned pushback
 6. IMPLEMENT: One item at a time, test each
 ```
@@ -86,10 +86,10 @@ You understand 1,2,3,6. Unclear on 4,5.
 ### From External Reviewers
 ```
 BEFORE implementing:
-  1. Check: Technically correct for THIS codebase?
+  1. Check: Technically correct for THIS Blender setup?
   2. Check: Breaks existing functionality?
   3. Check: Reason for current implementation?
-  4. Check: Works on all platforms/versions?
+  4. Check: Works on target Blender versions/render pipeline?
   5. Check: Does reviewer understand full context?
 
 IF suggestion seems wrong:
@@ -104,13 +104,13 @@ IF conflicts with your human partner's prior decisions:
 
 **your human partner's rule:** "External feedback - be skeptical, but check carefully"
 
-## YAGNI Check for "Professional" Features
+## YAGNI Check for "Production" Features
 
 ```
-IF reviewer suggests "implementing properly":
+IF reviewer suggests "adding full production setup":
   grep codebase for actual usage
 
-  IF unused: "This endpoint isn't called. Remove it (YAGNI)?"
+  IF unused: "This output path is never used. Remove it (YAGNI)?"
   IF used: Then implement properly
 ```
 
@@ -123,8 +123,8 @@ FOR multi-item feedback:
   1. Clarify anything unclear FIRST
   2. Then implement in this order:
      - Blocking issues (breaks, security)
-     - Simple fixes (typos, imports)
-     - Complex fixes (refactoring, logic)
+     - Simple fixes (naming, parameter mismatches)
+     - Complex fixes (rig/driver/material logic)
   3. Test each fix individually
   4. Verify no regressions
 ```
@@ -142,7 +142,7 @@ Push back when:
 **How to push back:**
 - Use technical reasoning, not defensiveness
 - Ask specific questions
-- Reference working tests/code
+- Reference working validations/renders/scripts
 - Involve your human partner if architectural
 
 **Signal if uncomfortable pushing back out loud:** "Strange things are afoot at the Circle K"
@@ -203,13 +203,13 @@ Reviewer: "Remove legacy code"
 **Technical Verification (Good):**
 ```
 Reviewer: "Remove legacy code"
-✅ "Checking... build target is 10.15+, this API needs 13+. Need legacy for backward compat. Current impl has wrong bundle ID - fix it or drop pre-13 support?"
+✅ "Checking... target Blender version includes this API dependency. Legacy path still needed for older farm nodes. Current issue is wrong context override — should we fix that or drop old node support?"
 ```
 
 **YAGNI (Good):**
 ```
 Reviewer: "Implement proper metrics tracking with database, date filters, CSV export"
-✅ "Grepped codebase - nothing calls this endpoint. Remove it (YAGNI)? Or is there usage I'm missing?"
+✅ "Checked pipeline usage - nothing consumes this export variant. Remove it (YAGNI)? Or is there usage I'm missing?"
 ```
 
 **Unclear Item (Good):**

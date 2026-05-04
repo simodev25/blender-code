@@ -1,6 +1,6 @@
 ---
 #
-description: Create OpenCode agents/commands/skills.
+description: Create OpenCode agents/commands/skills (including Blender production tooling).
 mode: all
 temperature: 0.2
 

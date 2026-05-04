@@ -2,7 +2,7 @@
 description: <short description>
 ---
 
-# Agent `<agent_name>`
+# Blender Agent `<agent_name>`
 
 ## Mission
 
@@ -27,8 +27,8 @@ description: <short description>
 ## Security Rules
 
 - Never read, display, store, or copy secrets.
-- Treat GitHub, Jira, CI, and publishing as sensitive actions.
-- Ask for approval before any destructive action.
+- Treat scene publish, external asset import, large cache writes, and remote Git actions as sensitive.
+- Ask for approval before destructive actions (overwrite .blend, delete caches, mass relink).
 
 ## Expected Output
 
@@ -36,5 +36,6 @@ description: <short description>
 Summary:
 Changed files:
 Verification:
+Scene validation notes:
 Residual risks:
 ```

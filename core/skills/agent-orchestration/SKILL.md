@@ -1,11 +1,11 @@
 ---
 name: agent-orchestration
-description: "Use when @pm orchestre plusieurs agents en parallèle ou en séquence — patterns de coordination multi-agents, handoff de contexte, gestion de l'état partagé. Renforce @pm dans les phases de delivery complexes."
+description: "Use when @pm orchestrates multiple agents in parallel or sequence for Blender production — multi-agent coordination, context handoff, and shared-state management for complex delivery phases."
 ---
 
 # Agent Orchestration
 
-Patterns de coordination multi-agents pour le pipeline Samourai. Fournit les techniques de handoff, gestion de contexte et parallélisation entre agents.
+Patterns de coordination multi-agents pour le pipeline Samourai dans un contexte Blender. Fournit les techniques de handoff, gestion de contexte et parallélisation entre agents.
 
 ## Inputs
 
@@ -28,7 +28,7 @@ Patterns de coordination multi-agents pour le pipeline Samourai. Fournit les tec
 ## Activation dans Samourai
 
 Activé automatiquement par `@pm` lors de :
-- Délégation parallèle (spec + test-plan + plan en simultané)
+- Délégation parallèle (spec + validation-plan + plan en simultané)
 - Handoff séquentiel entre phases (coder → reviewer → fixer → reviewer)
 - Gestion d'état entre sessions longues
 
@@ -60,13 +60,13 @@ Quand plusieurs agents peuvent travailler indépendamment :
 
 ```
 PARALLÈLE (safe) :
-  @spec-writer + @test-plan-writer  →  pas de dépendance mutuelle
-  @runner (tests) + @doc-syncer     →  pas de dépendance mutuelle
+   @spec-writer + @test-plan-writer  →  pas de dépendance mutuelle
+   @runner (validations) + @doc-syncer     →  pas de dépendance mutuelle
 
 SÉQUENTIEL (obligatoire) :
-  @spec-writer → @plan-writer        →  le plan dépend de la spec
-  @coder → @reviewer                 →  la review dépend du code
-  @reviewer (FAIL) → @coder → @reviewer  →  iteration review/fix
+   @spec-writer → @plan-writer        →  le plan dépend de la spec
+   @coder → @reviewer                 →  la review dépend du code
+   @reviewer (FAIL) → @coder → @reviewer  →  iteration review/fix
 ```
 
 Règle : si l'output de A est l'input de B → séquentiel. Sinon → parallèle.
@@ -145,20 +145,20 @@ Quand un agent retourne son rapport, lire ces signaux :
 
 ```
 Phase 4 (artifact generation) :
-  → Parallèle : @spec-writer ‖ @test-plan-writer
-  → Séquentiel : attendre les deux → @plan-writer
+   → Parallèle : @spec-writer ‖ @test-plan-writer
+   → Séquentiel : attendre les deux → @plan-writer
 
 Phase 5 (delivery) :
-  → @coder (toutes les phases du plan)
+   → @coder (toutes les phases du plan)
 
 Phase 6-7 (review loop) :
-  → @doc-syncer (séquentiel après coder)
-  → @reviewer (séquentiel)
-  → si FAIL → @coder (remediation) → @reviewer (re-review)
+   → @doc-syncer (séquentiel après coder)
+   → @reviewer (séquentiel)
+   → si FAIL → @coder (remediation) → @reviewer (re-review)
 
 Phase 8 (quality gates) :
-  → @runner (parallel si plusieurs suites)
-  → si FAIL → @fixer → @runner (re-run)
+   → @runner (parallel si plusieurs suites de validations)
+   → si FAIL → @fixer → @runner (re-run)
 ```
 
 ## Acceptance Criteria

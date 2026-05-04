@@ -1,6 +1,6 @@
 ---
 #
-description: Run commands, save logs, summarize output.
+description: Run commands (including Blender CLI), save logs, summarize output.
 mode: subagent
 ---
 
@@ -108,3 +108,10 @@ Provide a structured response:
   - 1–3 concrete commands the parent agent could ask you to run next (e.g., rerun single test, open report path)
 
 Be concise. Prefer pointers + excerpts over full logs.
+
+## Blender command examples
+
+- `blender --background --python scripts/validate_scene.py`
+- `blender --background scene/main.blend --python scripts/render_preview.py`
+- `blender --background scene/main.blend --python scripts/export_gltf.py`
+- `blender --background scene/main.blend --render-frame 1`

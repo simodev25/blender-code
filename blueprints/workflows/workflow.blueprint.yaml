@@ -1,7 +1,7 @@
 schema_version: 1
 kind: workflow
 name: workflow
-description: "Generation contract for a Samourai workflow."
+description: "Generation contract for a Blender-Code scene workflow."
 inputs:
   required:
     - workflow_name
@@ -16,9 +16,9 @@ outputs:
   primary:
     - ".samourai/docai/workflows/<workflow_name>.md"
 safety:
-  secrets_policy: "Never store secrets in the workflow."
-  external_actions: "GitHub, Jira, CI, release, and deployment are sensitive."
-  destructive_actions: "Rollback, deletion, and overwrite require confirmation."
+  secrets_policy: "Never store secrets or credentialed endpoints in the workflow."
+  external_actions: "External asset pulls, cloud render submissions, and publish/delivery actions are sensitive."
+  destructive_actions: "Scene overwrite, cache purge, and destructive relinking require confirmation."
 tools_allowed:
   - read
   - search
@@ -27,3 +27,4 @@ tools_allowed:
 validation:
   - "Each phase has a measurable output."
   - "Each sensitive action has a human gate."
+  - "Workflow includes brief -> spec -> plan -> implement -> validate -> review -> deliver."

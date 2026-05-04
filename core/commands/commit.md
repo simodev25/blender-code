@@ -7,6 +7,12 @@ subtask: true
 
 <purpose>Trigger the @committer agent to create exactly one Conventional Commit.</purpose>
 
+<examples>
+- `feat(scene): add hero environment lighting`
+- `fix(materials): correct glass shader roughness`
+- `chore(render): update cycles preset for preview frames`
+</examples>
+
 <inputs>
   <optional>
     <intent>$ARGUMENTS</intent>

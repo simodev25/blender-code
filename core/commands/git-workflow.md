@@ -1,5 +1,5 @@
 ---
-description: Orchestrate the full git pipeline — code review, tests, conventional commit, push, PR creation — with explicit user checkpoints before each irreversible action.
+description: Orchestrate the full Blender git pipeline — scene review, render validation, conventional commit, push, PR creation — with explicit checkpoints.
 agent: committer
 subtask: true
 ---
@@ -7,9 +7,9 @@ subtask: true
 <purpose>
 Orchestrate the full git pipeline from uncommitted changes through to the created PR, with blocking user checkpoints before each irreversible operation (commit, push, PR).
 
-Complements /commit and /pr by adding: pre-commit review via @code-reviewer, test validation, Conventional Commits message generation, and enriched PR description.
+Complements /commit and /pr by adding: Blender pre-commit review via @code-reviewer, render/output validation, Conventional Commits message generation, and enriched Blender PR description.
 
-Used at the end of delivery after /review and /check, as a more structured alternative to sequential /commit + /pr.
+Used at the end of Blender delivery after /review-blender-scene and /check-blender-output, as a structured alternative to sequential /commit + /pr.
 </purpose>
 
 <command>
@@ -85,10 +85,10 @@ Do not proceed without explicit approval.
 
 If `--skip-tests`: document the skip, proceed to Phase 3.
 
-Detect and run project tests (according to repo conventions):
-- Unit tests
-- Integration tests
-- Coverage verification if available
+Detect and run Blender validation checks (according to repo conventions):
+- Scene integrity validation
+- Render test frames / render sanity checks
+- Export integrity checks
 
 Produce report in `.git-workflow/03-test-results.md`.
 
@@ -109,6 +109,8 @@ Results: [X passed, Y failed, Z skipped]
 Analyse the changes and categorise:
 
 **Types**: `feat` | `fix` | `docs` | `style` | `refactor` | `perf` | `test` | `build` | `ci` | `chore` | `revert`
+
+Blender-focused scope examples: `scene`, `materials`, `lighting`, `camera`, `animation`, `render`, `export`.
 
 Strict format:
 ```

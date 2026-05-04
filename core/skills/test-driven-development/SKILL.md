@@ -1,75 +1,67 @@
 ---
 name: test-driven-development
-description: Use when implementing any feature or bugfix, before writing implementation code
+description: Use when implementing Blender scene features or fixes, before creating scene content or automation scripts
 ---
 
-# Test-Driven Development (TDD)
+# Validation-First Blender Development
 
 ## Overview
 
-Write the test first. Watch it fail. Write minimal code to pass.
+Write the validation first. Watch it fail. Apply minimal scene/script changes to pass.
 
-**Core principle:** If you didn't watch the test fail, you don't know if it tests the right thing.
+**Core principle:** If you didn't observe the validation fail first, you don't know if it validates the right thing.
 
 ## Inputs
 
-- Requirement, bug report, or behavior change to implement
-- Target code location and relevant existing tests
-- Test framework/tooling commands for the repository
+- Scene requirement, bug report, or behavior change to implement
+- Target .blend/script area and relevant existing validation checks
+- Validation tooling commands for the repository
 - Constraints or acceptance expectations from spec/plan
 
 ## Outputs
 
-- Failing test(s) that define expected behavior before implementation
-- Minimal production code changes that make tests pass
-- Verification evidence across red, green, and post-refactor states
+- Failing validation checks that define expected behavior before implementation
+- Minimal scene/script changes that make validations pass
+- Verification evidence across RED, GREEN, and post-refactor states
 
 ## Output Format
 
-- Cycle log per behavior: RED evidence, GREEN evidence, refactor note
-- Final verification summary: tests run, pass/fail counts, remaining gaps
+- Cycle log per behavior: RED evidence, GREEN evidence, refactor/optimization note
+- Final verification summary: validations run, pass/fail counts, remaining gaps
 
 **Violating the letter of the rules is violating the spirit of the rules.**
 
 ## When to Use
 
 **Always:**
-- New features
-- Bug fixes
-- Refactoring
-- Behavior changes
+- New scene features
+- Blender bug fixes
+- Scene/script refactoring
+- Behavior changes in rigs, materials, exports, or renders
 
 **Exceptions (ask your human partner):**
-- Throwaway prototypes
-- Generated code
-- Configuration files
+- Throwaway previs experiments
+- Generated disposable caches
+- Non-production scratch files
 
-Thinking "skip TDD just this once"? Stop. That's rationalization.
+Thinking "skip this just once"? Stop. That's rationalization.
 
 ## The Iron Law
 
 ```
-NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
+NO SCENE/SCRIPT PRODUCTION CHANGE WITHOUT A FAILING VALIDATION FIRST
 ```
 
-Write code before the test? Delete it. Start over.
-
-**No exceptions:**
-- Don't keep it as "reference"
-- Don't "adapt" it while writing tests
-- Don't look at it
-- Delete means delete
-
-Implement fresh from tests. Period.
+Made implementation changes before RED? Revert and start over.
 
 ## Red-Green-Refactor
 
 ```dot
-digraph tdd_cycle {
+digraph validation_cycle {
     rankdir=LR;
-    red [label="RED\nWrite failing test", shape=box, style=filled, fillcolor="#ffcccc"];
+    red [label="RED\nWrite failing validation", shape=box, style=filled, fillcolor="#ffcccc"];
     verify_red [label="Verify fails\ncorrectly", shape=diamond];
-    green [label="GREEN\nMinimal code", shape=box, style=filled, fillcolor="#ccffcc"];
+    green [label="GREEN\nMinimal scene/script change", shape=box, style=filled, fillcolor="#ccffcc"];
     verify_green [label="Verify passes\nAll green", shape=diamond];
     refactor [label="REFACTOR\nClean up", shape=box, style=filled, fillcolor="#ccccff"];
     next [label="Next", shape=ellipse];
@@ -86,315 +78,171 @@ digraph tdd_cycle {
 }
 ```
 
-### RED - Write Failing Test
+### RED - Write Failing Validation
 
-Write one minimal test showing what should happen.
+Write one minimal validation that proves expected behavior.
 
 <Good>
-```typescript
-test('retries failed operations 3 times', async () => {
-  let attempts = 0;
-  const operation = () => {
-    attempts++;
-    if (attempts < 3) throw new Error('fail');
-    return 'success';
-  };
-
-  const result = await retryOperation(operation);
-
-  expect(result).toBe('success');
-  expect(attempts).toBe(3);
-});
+```python
+def test_scene_contains_required_collection(blend_session):
+    collections = [c.name for c in blend_session.data.collections]
+    assert "ENV_HeroSet" in collections
 ```
-Clear name, tests real behavior, one thing
+Clear name, validates one real behavior.
 </Good>
 
 <Bad>
-```typescript
-test('retry works', async () => {
-  const mock = jest.fn()
-    .mockRejectedValueOnce(new Error())
-    .mockRejectedValueOnce(new Error())
-    .mockResolvedValueOnce('success');
-  await retryOperation(mock);
-  expect(mock).toHaveBeenCalledTimes(3);
-});
+```python
+def test_scene_ok():
+    assert True
 ```
-Vague name, tests mock not code
+Vague and validates nothing.
 </Bad>
 
 **Requirements:**
 - One behavior
 - Clear name
-- Real code (no mocks unless unavoidable)
+- Real scene/script behavior (avoid artificial stubs unless unavoidable)
 
 ### Verify RED - Watch It Fail
 
 **MANDATORY. Never skip.**
 
 ```bash
-npm test path/to/test.test.ts
+python -m pytest tests/blender/test_scene_validations.py::test_scene_contains_required_collection -v
 ```
 
 Confirm:
-- Test fails (not errors)
+- Validation fails (not harness errors)
 - Failure message is expected
-- Fails because feature missing (not typos)
+- Fails because behavior is missing (not typo/setup issue)
 
-**Test passes?** You're testing existing behavior. Fix test.
+### GREEN - Minimal Change
 
-**Test errors?** Fix error, re-run until it fails correctly.
-
-### GREEN - Minimal Code
-
-Write simplest code to pass the test.
+Apply the smallest scene/script change to pass.
 
 <Good>
-```typescript
-async function retryOperation<T>(fn: () => Promise<T>): Promise<T> {
-  for (let i = 0; i < 3; i++) {
-    try {
-      return await fn();
-    } catch (e) {
-      if (i === 2) throw e;
-    }
-  }
-  throw new Error('unreachable');
-}
+```python
+def ensure_required_collections(blend_session):
+    if "ENV_HeroSet" not in blend_session.data.collections:
+        blend_session.data.collections.new("ENV_HeroSet")
 ```
-Just enough to pass
+Just enough to pass.
 </Good>
 
 <Bad>
-```typescript
-async function retryOperation<T>(
-  fn: () => Promise<T>,
-  options?: {
-    maxRetries?: number;
-    backoff?: 'linear' | 'exponential';
-    onRetry?: (attempt: number) => void;
-  }
-): Promise<T> {
-  // YAGNI
-}
+```python
+def ensure_required_collections(blend_session):
+    # also rebuild hierarchy, remap materials, regenerate lights
+    pass
 ```
-Over-engineered
+Over-engineered for current requirement.
 </Bad>
 
-Don't add features, refactor other code, or "improve" beyond the test.
+Don't add unrelated assets, hierarchy rewrites, or broad cleanup beyond the validation intent.
 
 ### Verify GREEN - Watch It Pass
 
 **MANDATORY.**
 
 ```bash
-npm test path/to/test.test.ts
+python -m pytest tests/blender/test_scene_validations.py::test_scene_contains_required_collection -v
 ```
 
 Confirm:
-- Test passes
-- Other tests still pass
-- Output pristine (no errors, warnings)
+- Validation passes
+- Other relevant validations still pass
+- Output is clean (no unexpected warnings/errors)
 
-**Test fails?** Fix code, not test.
+### REFACTOR - Optimize
 
-**Other tests fail?** Fix now.
-
-### REFACTOR - Clean Up
-
-After green only:
+After GREEN only:
 - Remove duplication
-- Improve names
-- Extract helpers
+- Improve naming for scene/script readability
+- Extract reusable helpers
 
-Keep tests green. Don't add behavior.
+Keep validations green. Do not add new behavior.
 
 ### Repeat
 
-Next failing test for next feature.
+Write next failing validation for next requirement.
 
-## Good Tests
+## Good Validations
 
 | Quality | Good | Bad |
 |---------|------|-----|
-| **Minimal** | One thing. "and" in name? Split it. | `test('validates email and domain and whitespace')` |
-| **Clear** | Name describes behavior | `test('test1')` |
-| **Shows intent** | Demonstrates desired API | Obscures what code should do |
-
-## Why Order Matters
-
-**"I'll write tests after to verify it works"**
-
-Tests written after code pass immediately. Passing immediately proves nothing:
-- Might test wrong thing
-- Might test implementation, not behavior
-- Might miss edge cases you forgot
-- You never saw it catch the bug
-
-Test-first forces you to see the test fail, proving it actually tests something.
-
-**"I already manually tested all the edge cases"**
-
-Manual testing is ad-hoc. You think you tested everything but:
-- No record of what you tested
-- Can't re-run when code changes
-- Easy to forget cases under pressure
-- "It worked when I tried it" ≠ comprehensive
-
-Automated tests are systematic. They run the same way every time.
-
-**"Deleting X hours of work is wasteful"**
-
-Sunk cost fallacy. The time is already gone. Your choice now:
-- Delete and rewrite with TDD (X more hours, high confidence)
-- Keep it and add tests after (30 min, low confidence, likely bugs)
-
-The "waste" is keeping code you can't trust. Working code without real tests is technical debt.
-
-**"TDD is dogmatic, being pragmatic means adapting"**
-
-TDD IS pragmatic:
-- Finds bugs before commit (faster than debugging after)
-- Prevents regressions (tests catch breaks immediately)
-- Documents behavior (tests show how to use code)
-- Enables refactoring (change freely, tests catch breaks)
-
-"Pragmatic" shortcuts = debugging in production = slower.
-
-**"Tests after achieve the same goals - it's spirit not ritual"**
-
-No. Tests-after answer "What does this do?" Tests-first answer "What should this do?"
-
-Tests-after are biased by your implementation. You test what you built, not what's required. You verify remembered edge cases, not discovered ones.
-
-Tests-first force edge case discovery before implementing. Tests-after verify you remembered everything (you didn't).
-
-30 minutes of tests after ≠ TDD. You get coverage, lose proof tests work.
+| **Minimal** | One behavior per check | `test_scene_and_render_and_export_everything` |
+| **Clear** | Name describes behavior | `test1` |
+| **Shows intent** | Validates deliverable behavior | Validates internals only |
 
 ## Common Rationalizations
 
 | Excuse | Reality |
 |--------|---------|
-| "Too simple to test" | Simple code breaks. Test takes 30 seconds. |
-| "I'll test after" | Tests passing immediately prove nothing. |
-| "Tests after achieve same goals" | Tests-after = "what does this do?" Tests-first = "what should this do?" |
-| "Already manually tested" | Ad-hoc ≠ systematic. No record, can't re-run. |
-| "Deleting X hours is wasteful" | Sunk cost fallacy. Keeping unverified code is technical debt. |
-| "Keep as reference, write tests first" | You'll adapt it. That's testing after. Delete means delete. |
-| "Need to explore first" | Fine. Throw away exploration, start with TDD. |
-| "Test hard = design unclear" | Listen to test. Hard to test = hard to use. |
-| "TDD will slow me down" | TDD faster than debugging. Pragmatic = test-first. |
-| "Manual test faster" | Manual doesn't prove edge cases. You'll re-test every change. |
-| "Existing code has no tests" | You're improving it. Add tests for existing code. |
+| "I'll validate after" | Passing immediately proves nothing. |
+| "I checked it manually in viewport" | Ad-hoc checks are not reproducible. |
+| "Too simple to validate" | Simple scenes fail too. |
+| "I already changed it" | Revert and run RED first. |
 
-## Red Flags - STOP and Start Over
+## Example: Blender Bug Fix
 
-- Code before test
-- Test after implementation
-- Test passes immediately
-- Can't explain why test failed
-- Tests added "later"
-- Rationalizing "just this once"
-- "I already manually tested it"
-- "Tests after achieve the same purpose"
-- "It's about spirit not ritual"
-- "Keep as reference" or "adapt existing code"
-- "Already spent X hours, deleting is wasteful"
-- "TDD is dogmatic, I'm being pragmatic"
-- "This is different because..."
-
-**All of these mean: Delete code. Start over with TDD.**
-
-## Example: Bug Fix
-
-**Bug:** Empty email accepted
+**Bug:** Export succeeds even when required collection is missing.
 
 **RED**
-```typescript
-test('rejects empty email', async () => {
-  const result = await submitForm({ email: '' });
-  expect(result.error).toBe('Email required');
-});
+```python
+def test_export_fails_without_required_collection(export_validator):
+    result = export_validator.validate(required_collection="ENV_HeroSet")
+    assert result.ok is False
 ```
 
 **Verify RED**
 ```bash
-$ npm test
-FAIL: expected 'Email required', got undefined
+$ python -m pytest tests/blender/test_export_validation.py -v
+FAIL: required collection ENV_HeroSet missing
 ```
 
 **GREEN**
-```typescript
-function submitForm(data: FormData) {
-  if (!data.email?.trim()) {
-    return { error: 'Email required' };
-  }
-  // ...
-}
+```python
+def validate_required_collection(data, required_collection):
+    return required_collection in data.collections
 ```
 
 **Verify GREEN**
 ```bash
-$ npm test
+$ python -m pytest tests/blender/test_export_validation.py -v
 PASS
 ```
 
-**REFACTOR**
-Extract validation for multiple fields if needed.
-
 ## Verification Checklist
 
-Before marking work complete:
+- [ ] Every new scene/script behavior has a validation
+- [ ] Observed each validation fail before implementing
+- [ ] Wrote minimal change to pass validation
+- [ ] Relevant validation suite passes
+- [ ] Output is clean and reproducible
+- [ ] Edge cases and failure modes covered
 
-- [ ] Every new function/method has a test
-- [ ] Watched each test fail before implementing
-- [ ] Each test failed for expected reason (feature missing, not typo)
-- [ ] Wrote minimal code to pass each test
-- [ ] All tests pass
-- [ ] Output pristine (no errors, warnings)
-- [ ] Tests use real code (mocks only if unavoidable)
-- [ ] Edge cases and errors covered
+## Validation Anti-Patterns
 
-Can't check all boxes? You skipped TDD. Start over.
-
-## When Stuck
-
-| Problem | Solution |
-|---------|----------|
-| Don't know how to test | Write wished-for API. Write assertion first. Ask your human partner. |
-| Test too complicated | Design too complicated. Simplify interface. |
-| Must mock everything | Code too coupled. Use dependency injection. |
-| Test setup huge | Extract helpers. Still complex? Simplify design. |
-
-## Debugging Integration
-
-Bug found? Write failing test reproducing it. Follow TDD cycle. Test proves fix and prevents regression.
-
-Never fix bugs without a test.
-
-## Testing Anti-Patterns
-
-When adding mocks or test utilities, read @testing-anti-patterns.md to avoid common pitfalls:
-- Testing mock behavior instead of real behavior
-- Adding test-only methods to production classes
-- Mocking without understanding dependencies
+When adding utilities, read `@testing-anti-patterns.md` to avoid:
+- Validating mock placeholders instead of real scene behavior
+- Injecting validation-only hacks into production assets
+- Creating brittle checks tied to transient internals
 
 ## Final Rule
 
 ```
-Production code → test exists and failed first
-Otherwise → not TDD
+Production scene/script change → validation exists and failed first
+Otherwise → not validation-first development
 ```
-
-No exceptions without your human partner's permission.
 
 ## Acceptance Criteria
 
-- For each behavior change, a test was written and observed failing before code changes
-- Implementation remained minimal and directly tied to the failing test intent
-- Refactor steps preserved green test status throughout
-- Final report contains explicit evidence for RED and GREEN verification
+- For each behavior change, validation was written and observed failing before implementation
+- Implementation stayed minimal and tied to validation intent
+- Refactor steps preserved green validation status throughout
+- Final report contains explicit RED and GREEN evidence
 
 ## Relationship to tdd-orchestrator skill
 
-This skill teaches TDD discipline for any code change. For pipeline-level TDD orchestration across multiple plan phases (coordinating agents and commits), see the `tdd-orchestrator` skill.
+This skill enforces validation-first discipline for individual Blender changes. For pipeline-level orchestration across plan phases, see `tdd-orchestrator`.

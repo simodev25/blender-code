@@ -1,39 +1,40 @@
 # Visual Companion
 
-Practical guide for adding visual artifacts during brainstorming sessions.
+Practical guide for adding Blender visual artifacts during scene brainstorming sessions.
 
 ## When to Offer Visuals
 
 Offer visual support when the discussion involves:
-- UI layouts, navigation, or screen hierarchy
-- Component composition and spacing
-- Flow diagrams (multi-step user journeys)
-- Trade-offs that are easier to compare side-by-side
+- Scene composition and focal hierarchy
+- Material/lookdev direction and surface readability
+- Lighting mood and shadow design
+- Camera framing, lens choice, and shot progression
+- Animation blocking ideas and timing beats
 
-Keep text-only when questions are conceptual, scope-related, or purely technical.
+Keep text-only when questions are conceptual, scheduling-related, or pipeline policy oriented.
 
-## How to Describe UI Concepts
+## How to Describe Scene Concepts
 
 Use a consistent structure:
-1. **Context** — where this appears (page, modal, wizard step)
-2. **Intent** — what user goal it supports
-3. **Structure** — regions/components from top to bottom
-4. **Interaction** — key states, transitions, and actions
-5. **Constraints** — responsiveness, accessibility, performance limits
+1. **Context** — scene/shot identifier and sequence placement
+2. **Intent** — emotional or narrative goal
+3. **Structure** — foreground/midground/background and key objects
+4. **Motion** — camera movement and animated elements
+5. **Constraints** — frame range, render time budget, quality target
 
 Suggested phrasing:
-- “Top area shows primary status and next action.”
-- “Main panel contains editable fields grouped by task.”
-- “Right rail is optional contextual help on large screens only.”
+- “Foreground silhouette should frame the hero prop and guide eye flow left-to-right.”
+- “Key light defines form; fill remains soft to keep contrast readable in motion.”
+- “Camera starts on 35mm medium shot then pushes to 70mm close-up over 48 frames.”
 
 ## Visual Artifact Formats
 
 Choose the lightest artifact that answers the question:
 
-- **Wireframe (low fidelity):** layout and hierarchy only
-- **Annotated mockup:** adds labels for behavior and states
-- **Flow diagram:** decisions, branching, and transitions
-- **Comparison board:** Option A vs B vs C with pros/cons
+- **Viewport blockout (low fidelity):** layout, scale, and silhouette only
+- **Annotated render preview:** adds notes on materials, light roles, and camera intent
+- **Shot flow diagram:** sequence timing, transitions, and key beats
+- **Lookdev comparison board:** Option A vs B vs C with aesthetic and production trade-offs
 
 For each artifact, include:
 - Title and objective
@@ -45,6 +46,7 @@ For each artifact, include:
 
 - Is the visual answering a specific decision?
 - Are labels unambiguous and readable?
-- Are key states represented (empty/loading/error/success)?
-- Is responsive behavior explained for mobile + desktop?
-- Are accessibility notes captured (focus order, contrast, keyboard)?
+- Are key scene states represented (blockout/lookdev/lighting/final)?
+- Are render settings and engine assumptions stated (Eevee/Cycles, samples, color management)?
+- Are camera and timing notes explicit (lens, frame range, fps, motion path)?
+- Are technical notes captured (poly budget, texture resolution, export target)?

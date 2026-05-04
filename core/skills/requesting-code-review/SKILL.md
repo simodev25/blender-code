@@ -1,20 +1,20 @@
 ---
 name: requesting-code-review
-description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
+description: Use when completing Blender scene tasks, implementing major scene changes, or before delivery to verify work meets requirements
 ---
 
-# Requesting Code Review
+# Requesting Scene Review
 
-Dispatch superpowers:code-reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history. This keeps the reviewer focused on the work product, not your thought process, and preserves your own context for continued work.
+Dispatch `superpowers:code-reviewer` (as scene reviewer) to catch scene/script issues before they cascade. Provide precise context focused on Blender outputs and validation evidence.
 
 **Core principle:** Review early, review often.
 
 ## Inputs
 
-- Scope of recently completed work to review
-- Requirements/spec/plan context defining expected behavior
+- Scope of recently completed Blender work to review
+- Requirements/spec/plan context defining expected scene behavior
 - Comparison range for review (`BASE_SHA` and `HEAD_SHA`)
-- Any known risk areas to prioritize during review
+- Any known risk areas to prioritize (render, export, rigging, performance)
 
 ## Outputs
 
@@ -30,14 +30,14 @@ Dispatch superpowers:code-reviewer subagent to catch issues before they cascade.
 ## When to Request Review
 
 **Mandatory:**
-- After each task in subagent-driven development
-- After completing major feature
+- After each major Blender task in subagent-driven development
+- After completing major scene milestone
 - Before merge to main
 
 **Optional but valuable:**
 - When stuck (fresh perspective)
 - Before refactoring (baseline check)
-- After fixing complex bug
+- After fixing complex scene/script bug
 
 ## How to Request
 
@@ -67,28 +67,28 @@ Use Task tool with superpowers:code-reviewer type, fill template at `code-review
 ## Example
 
 ```
-[Just completed Task 2: Add verification function]
+[Just completed Task 2: Build hero shot lighting pass]
 
-You: Let me request code review before proceeding.
+You: Let me request scene review before proceeding.
 
 BASE_SHA=$(git log --oneline | grep "Task 1" | head -1 | awk '{print $1}')
 HEAD_SHA=$(git rev-parse HEAD)
 
 [Dispatch superpowers:code-reviewer subagent]
-  WHAT_WAS_IMPLEMENTED: Verification and repair functions for conversation index
-  PLAN_OR_REQUIREMENTS: Task 2 from docs/superpowers/plans/deployment-plan.md
+  WHAT_WAS_IMPLEMENTED: Hero lighting rig + key/fill/rim setup + validation checks
+  PLAN_OR_REQUIREMENTS: Task 2 from docs/blender/plans/scene-delivery-plan.md
   BASE_SHA: a7981ec
   HEAD_SHA: 3df7661
-  DESCRIPTION: Added verifyIndex() and repairIndex() with 4 issue types
+  DESCRIPTION: Added cinematic lighting pass and render validation for shot readability
 
 [Subagent returns]:
-  Strengths: Clean architecture, real tests
+  Strengths: Clear mood execution, stable rig setup, reproducible validation
   Issues:
-    Important: Missing progress indicators
-    Minor: Magic number (100) for reporting interval
+    Important: Fill intensity clips highlights in frame 118-126
+    Minor: Inconsistent naming on helper empties
   Assessment: Ready to proceed
 
-You: [Fix progress indicators]
+You: [Fix fill intensity clipping]
 [Continue to Task 3]
 ```
 

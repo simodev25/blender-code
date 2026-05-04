@@ -1,16 +1,23 @@
 # <summary>
 
-## Type
+## Brief Type
 
-<issue_type>
+<brief_type>
 
 ## Problem
 
 <problem>
 
-## Context
+## Artistic Context
 
 <context>
+
+## Technical Constraints
+
+- Target Blender version: <blender_version>
+- Render engine: <cycles_or_eevee>
+- Performance budget: <frame_or_render_budget>
+- Asset source constraints: <asset_constraints>
 
 ## Acceptance Criteria
 
@@ -20,10 +27,10 @@
 ## Verification
 
 ```text
-Expected command or scenario:
+Expected scene validation scenario:
 Expected result:
 ```
 
-## Security Notes
+## Scene Safety Notes
 
-No secret, token, API key, or credential should be added to the ticket.
+No secret, token, credential, or restricted-license asset key should be added to the brief.

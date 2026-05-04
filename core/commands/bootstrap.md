@@ -1,21 +1,21 @@
 ---
-description: Scaffold Samourai artifacts for an existing project
+description: Scaffold Samourai artifacts for an existing Blender production project
 agent: bootstrapper
 subtask: false
 ---
 
 <purpose>
-Entry point for the Samourai bootstrap workflow. Delegates to `@bootstrapper` agent for multi-session project onboarding.
+Entry point for Blender-Code bootstrap workflow. Delegates to `@bootstrapper` for multi-session onboarding of Blender production repositories.
 
 User invocation:
   /bootstrap [<project-name>]
 
 Examples:
   /bootstrap
-    → Start or resume bootstrap workflow; auto-detect project name from repo.
+    → Start or resume Blender project bootstrap; auto-detect project name.
 
-  /bootstrap my-billing-service
-    → Start or resume bootstrap with "my-billing-service" as the project name hint.
+  /bootstrap hero-environment-scene
+    → Start or resume bootstrap with Blender production project hint.
 </purpose>
 
 <inputs>
@@ -29,11 +29,15 @@ Examples:
    the structural reference for generated project instructions when available.
 3. `@bootstrapper` checks for existing state at `.samourai/ai/local/bootstrapper-context.yaml`.
 4. If state exists: resume from last phase.
-5. If no state: start fresh with repo scan.
+5. If no state: start fresh with Blender-repo scan.
 6. During interview, ask language selection first (French or English), lock it in state, then continue.
 7. Follow the multi-session workflow:
-   scan → assess → interview → mcp-setup → draft → review → write.
-8. MCP setup phase: detect available tools, ask targeted questions,
+   scan → assess → interview → blender-tooling-setup → draft → review → write.
+8. Blender setup focus:
+   - scene directory conventions (`assets/`, `scenes/`, `renders/`, `exports/`)
+   - render pipeline conventions (Cycles/Eevee, presets, output naming)
+   - validation scripts (`validate_scene.py`, render checks, export checks)
+9. MCP setup phase: detect available tools, ask targeted questions,
    enable the relevant MCPs in `.opencode/opencode.jsonc`.
 </process>
 

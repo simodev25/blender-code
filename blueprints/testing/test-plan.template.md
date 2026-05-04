@@ -1,4 +1,4 @@
-# Test Plan: <scope>
+# Validation Plan: <scope>
 
 ## Scope
 
@@ -6,25 +6,31 @@
 
 ## Covered Acceptance Criteria
 
-| AC | Test | Type | Priority |
+| AC | Validation Step | Type | Priority |
 | --- | --- | --- | --- |
-| <AC-1> | <test_name> | unit/integration/e2e/manual | P0 |
+| <AC-1> | <validation_name> | visual/scene-script/performance/manual | P0 |
 
-## Test Data
+## Scene Inputs
 
-- <test_data>
+- <scene_file_or_asset_set>
 
 ## Commands
 
 ```bash
-<test_command>
+<validation_command_or_blender_script>
 ```
 
 ## Risks
 
 - <risk>
 
-## Security Rules
+## Manual Visual Checks
 
-- Never use a real secret.
-- Mark external or destructive tests before execution.
+- <camera_or_shot_check>
+- <lighting_or_material_check>
+- <animation_or_playback_check>
+
+## Scene Safety Rules
+
+- Verify asset licensing before final validation.
+- Mark external or destructive validations before execution.

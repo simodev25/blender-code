@@ -1,22 +1,22 @@
-# Jira Blueprint
+# Blender Brief Blueprint
 
 ## Role
 
-This blueprint helps draft a clear, actionable, and testable Jira ticket.
+This blueprint helps draft a clear, actionable Blender production brief.
 
 ## When To Use
 
-- To create a story, bug, or technical task.
-- To turn an unclear request into an actionable ticket.
-- Before running a Samourai workflow linked to Jira.
+- To define a new scene request, revision, or technical art task.
+- To turn an unclear artistic/technical request into a production-ready brief.
+- Before running a Blender-Code workflow for planning and delivery.
 
 ## Expected Files
 
-- `jira-ticket.blueprint.yaml`: ticket contract.
-- `jira-ticket.template.md`: description template.
+- `jira-ticket.blueprint.yaml`: brief contract (legacy filename).
+- `jira-ticket.template.md`: Blender brief template (legacy filename).
 
 ## Minimal Example
 
 ```text
-Prepare a Jira bug ticket for a 500 error on POST /orders.
+Prepare a Blender brief for a hero environment scene with volumetric sunset lighting.
 ```

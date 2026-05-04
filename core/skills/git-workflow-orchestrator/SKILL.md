@@ -5,7 +5,7 @@ description: "Use when exécutant la phase commit/PR du pipeline Samourai — or
 
 # Git Workflow Orchestrator
 
-Orchestre le pipeline git complet (review → tests → commit → PR) avec checkpoints explicites avant chaque action irréversible. Adapté pour le cycle de delivery Samourai (`/commit` + `/pr`).
+Orchestre le pipeline git complet (review → validations → commit → PR) avec checkpoints explicites avant chaque action irréversible. Adapté pour le cycle de delivery Samourai (`/commit` + `/pr`) dans un contexte Blender.
 
 <HARD-GATE>
 Ne jamais exécuter d'opérations git (commit, push, PR) sans checkpoint utilisateur explicite préalable. Chaque phase produit un fichier de sortie avant de passer à la suivante.
@@ -14,7 +14,7 @@ Ne jamais exécuter d'opérations git (commit, push, PR) sans checkpoint utilisa
 ## Inputs
 
 - État git courant (branche, diff, historique récent)
-- Résultats de review et de tests nécessaires aux checkpoints
+- Résultats de review et de validations nécessaires aux checkpoints
 - Convention de commit/branche applicable au repo
 - Validation explicite utilisateur à chaque checkpoint bloquant
 
@@ -29,7 +29,7 @@ Ce skill est activé automatiquement lors de :
 
 ```
 Phase 1: Pré-commit review  → .git-workflow/01-code-review.md
-Phase 2: Tests & validation  → .git-workflow/03-test-results.md
+Phase 2: Validations & tests → .git-workflow/03-test-results.md
 Phase 3: Commit message      → .git-workflow/06-commit-messages.md  [Conventional Commits]
 Phase 4: Push & branch       → .git-workflow/08-push-results.md
 Phase 5: PR creation         → .git-workflow/10-pr-created.md
@@ -75,31 +75,32 @@ Sauvegarder dans `.git-workflow/01-code-review.md`.
 Pré-commit review terminé.
 Issues: [X critical, Y high, Z medium, W low]
 
-1. Approuver → continuer vers les tests
+1. Approuver → continuer vers les validations
 2. Corriger d'abord → adresser les issues critical/high
 3. Pause → sauvegarder et arrêter
 ```
 
-## Phase 2 — Tests & validation
+## Phase 2 — Validations & tests
 
 Si `--skip-tests` est passé, documenter le skip et passer en Phase 3.
 
-Exécuter les tests du projet selon les conventions du repo :
-- Tests unitaires
-- Tests d'intégration
-- Vérification de couverture
+Exécuter les validations du projet selon les conventions du repo :
+- Validations Blender (scene integrity / render / export)
+- Tests unitaires des scripts
+- Tests d'intégration pipeline
+- Vérification de couverture (si applicable)
 
 Sauvegarder résultats dans `.git-workflow/03-test-results.md`.
 
 ### CHECKPOINT 2
 
 ```
-Tests terminés.
+Validations terminées.
 Résultats: [X passed, Y failed, Z skipped]
 Couverture: [résumé]
 
 1. Approuver → continuer vers le commit message
-2. Corriger les tests en échec
+2. Corriger les validations/tests en échec
 3. Pause
 ```
 
@@ -118,6 +119,11 @@ Format obligatoire :
 BREAKING CHANGE: <description>     ← si applicable
 Refs: #<issue>
 ```
+
+Exemples Blender :
+- `feat(scene): add hero warehouse lighting rig and camera path`
+- `fix(export): correct gltf collection filtering for shot-03`
+- `refactor(materials): consolidate duplicated concrete shaders`
 
 Sauvegarder dans `.git-workflow/06-commit-messages.md`.
 
@@ -166,7 +172,7 @@ Push terminé.
 Générer une description PR complète incluant :
 - Résumé des changements (quoi et pourquoi)
 - Type de changement
-- Tests effectués
+- Validations/tests effectués
 - Breaking changes si applicable
 - Checklist reviewer
 - Références aux issues/tickets

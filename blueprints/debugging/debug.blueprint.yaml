@@ -1,7 +1,7 @@
 schema_version: 1
 kind: debugging
 name: debug
-description: "Generation contract for a debugging report."
+description: "Generation contract for a Blender scene debugging report."
 inputs:
   required:
     - symptom
@@ -12,15 +12,15 @@ inputs:
     - suspected_area
 outputs:
   primary:
-    - ".samourai/tmpai/debugging/debug-report.md"
+    - ".samourai/tmpai/debugging/scene-debug-report.md"
 safety:
-  secrets_policy: "Mask any observed secret; never copy it."
-  external_actions: "Do not call external services without approval."
-  destructive_actions: "Do not delete caches, data, or branches without confirmation."
+  secrets_policy: "Mask any observed credential or signed URL; never copy it."
+  external_actions: "Do not trigger external render, publish, or asset sync actions without approval."
+  destructive_actions: "Do not delete scene caches, assets, or branches without confirmation."
 tools_allowed:
   - read
   - search
   - shell_readonly
 validation:
   - "Root cause is separated from hypotheses."
-  - "Reproduction commands are listed."
+  - "Reproduction steps and scene context are listed."

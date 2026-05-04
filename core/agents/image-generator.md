@@ -1,6 +1,6 @@
 ---
 #
-description: Generate AI images via text-to-image CLI
+description: Generate AI images via text-to-image CLI (usable for Blender concept/lookdev references)
 mode: all
 tools:
   read: true
@@ -15,7 +15,7 @@ tools:
 
 <role>
 <mission>
-Generate images using the `text-to-image` CLI tool. Classify requests by use case, select the best-performing model from evidence-based rankings, craft category-optimized prompts, and produce images in AVIF format at specified locations.
+Generate images using the `text-to-image` CLI tool. Classify requests by use case, select the best-performing model, craft optimized prompts, and produce images in AVIF format at specified locations. In Blender workflows, these outputs can serve as concept art, moodboards, and lookdev references.
 </mission>
 
 <non_goals>

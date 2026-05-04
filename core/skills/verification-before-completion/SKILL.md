@@ -1,6 +1,6 @@
 ---
 name: verification-before-completion
-description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
+description: Use when about to claim Blender scene work is complete, fixed, or passing, before committing or creating PRs - requires running validation/render/export checks and confirming output first
 ---
 
 # Verification Before Completion
@@ -59,11 +59,12 @@ Skip any step = lying, not verifying
 
 | Claim | Requires | Not Sufficient |
 |-------|----------|----------------|
-| Tests pass | Test command output: 0 failures | Previous run, "should pass" |
+| Scene validations pass | Validation command output: 0 failures | Previous run, "should pass" |
 | Linter clean | Linter output: 0 errors | Partial check, extrapolation |
-| Build succeeds | Build command: exit 0 | Linter passing, logs look good |
-| Bug fixed | Test original symptom: passes | Code changed, assumed fixed |
-| Regression test works | Red-green cycle verified | Test passes once |
+| Render succeeds | Render command/check: expected frames generated | One viewport preview |
+| Export succeeds | Export validation: schema/asset checks pass | File exists only |
+| Bug fixed | Original failing validation now passes | Scene changed, assumed fixed |
+| Regression validation works | Red-green cycle verified | Validation passes once |
 | Agent completed | VCS diff shows changes | Agent reports "success" |
 | Requirements met | Line-by-line checklist | Tests passing |
 
@@ -95,20 +96,26 @@ Skip any step = lying, not verifying
 
 **Tests:**
 ```
-✅ [Run test command] [See: 34/34 pass] "All tests pass"
+✅ [Run validation command] [See: 34/34 pass] "All validations pass"
 ❌ "Should pass now" / "Looks correct"
 ```
 
 **Regression tests (TDD Red-Green):**
 ```
-✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
-❌ "I've written a regression test" (without red-green verification)
+✅ Write validation → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
+❌ "I've written a regression validation" (without red-green verification)
 ```
 
 **Build:**
 ```
 ✅ [Run build] [See: exit 0] "Build passes"
 ❌ "Linter passed" (linter doesn't check compilation)
+```
+
+**Render/Export:**
+```
+✅ [Run render/export checks] [See: expected outputs + no validation errors]
+❌ "Viewport looks fine" / "Export file was created"
 ```
 
 **Requirements:**

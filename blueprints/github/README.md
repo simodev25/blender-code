@@ -2,12 +2,12 @@
 
 ## Role
 
-This blueprint structures a GitHub Pull Request and its review.
+This blueprint structures a GitHub Pull Request for Blender scene changes and scene-production review.
 
 ## When To Use
 
 - Before creating a PR.
-- To standardize PR descriptions.
+- To standardize PR descriptions for scene, asset, and pipeline changes.
 - To prepare a review without publishing automatically.
 
 ## Expected Files
@@ -18,5 +18,5 @@ This blueprint structures a GitHub Pull Request and its review.
 ## Minimal Example
 
 ```text
-Prepare a PR description for branch feat/search-pagination.
+Prepare a PR description for branch feat/GH-123/hero-environment-volumetric-lighting.
 ```

@@ -1,24 +1,24 @@
 ---
 name: documentation-generation
-description: Use when generating or updating system documentation, API docs, or technical guides
+description: Use when generating or updating Blender scene, asset, pipeline, and technical documentation
 ---
 
-# Documentation Generation
+# Blender Documentation Generation
 
 ## Overview
 
-Generate clear, accurate, and maintainable technical documentation. Covers system specifications, API documentation, architecture guides, and operational runbooks. Documentation is always derived from code and specifications — never invented.
+Generate clear, accurate, and maintainable Blender production documentation. Covers scene specs, asset docs, automation script docs, render/export guides, and operational runbooks. Documentation is always derived from actual project artifacts — never invented.
 
 ## Objective
 
-Produce documentation that is accurate (matches the code), complete (covers all public interfaces), and useful (answers developer questions).
+Produce documentation that is accurate (matches scene/scripts), complete (covers required interfaces/workflows), and useful (answers artist/TD questions).
 
 ## Inputs
 
-- Source code or module to document
+- Scene files, asset libraries, or scripts to document
 - Existing documentation to update (if any)
 - Documentation template (from `core/templates/`)
-- Target audience: developers / operators / end-users
+- Target audience: artists / technical artists / pipeline engineers / reviewers
 
 ## Outputs
 
@@ -28,11 +28,11 @@ Produce documentation that is accurate (matches the code), complete (covers all 
 ## Steps
 
 1. **Audit existing docs** — What exists, what is outdated, what is missing
-2. **Analyze source** — Read code to understand behavior, interfaces, contracts
-3. **Cross-reference** — Verify existing docs against current code
-4. **Generate/update** — Write documentation following templates and conventions
-5. **Verify accuracy** — Every statement matches current code behavior
-6. **Self-review** — Is it clear? Complete? Would a new developer understand it?
+2. **Analyze source artifacts** — Read scenes/scripts to understand behavior, contracts, outputs
+3. **Cross-reference** — Verify docs against current scene/script reality
+4. **Generate/update** — Write docs following templates and conventions
+5. **Verify accuracy** — Every statement matches current project behavior
+6. **Self-review** — Is it clear? Complete? Would a new artist/TD understand it?
 
 ## Output Format
 
@@ -43,14 +43,14 @@ Follow project documentation conventions and templates:
 
 ## Constraints
 
-- Never invent behavior — document only what code actually does
+- Never invent behavior — document only what scenes/scripts actually do
 - Use existing templates and naming conventions
 - Mark uncertain areas with TODO rather than guessing
 - Keep documentation DRY — link rather than duplicate
 
 ## Acceptance Criteria
 
-- Documentation matches current code behavior
-- All public interfaces are documented
-- Examples are runnable and correct
-- No orphan references to deleted/renamed elements
+- Documentation matches current scene/script behavior
+- All public production interfaces (asset inputs, outputs, exports) are documented
+- Examples/checklists are executable and correct
+- No orphan references to deleted/renamed assets or workflows

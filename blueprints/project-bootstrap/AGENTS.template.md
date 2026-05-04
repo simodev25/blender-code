@@ -6,10 +6,10 @@
 
 ## Technical Stack
 
-- Language/runtime: <runtime>
-- Frameworks: <frameworks>
-- Tests: <test_tools>
-- Build/deployment: <build_deploy_tools>
+- Blender version: <blender_version>
+- Render engines: <render_engines>
+- Scene tooling/scripts: <scene_tools>
+- Validation/render pipeline: <validation_and_render_tools>
 
 ## Working Rules
 
@@ -17,8 +17,10 @@
 - Keep changes scoped to the request.
 - Never read, display, store, or copy secrets.
 - Propose before any destructive or external action.
+- Validate asset licensing and external texture references before delivery.
+- Keep scene/cache outputs aligned with repository size policy.
 
-## Samourai Paths
+## Blender-Code Paths
 
 - Project documentation: `.samourai/docai/`
 - Local state: `.samourai/ai/local/`

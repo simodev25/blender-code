@@ -13,7 +13,13 @@
 
 | Phase | Action | Output | Gate |
 | --- | --- | --- | --- |
-| 1 | <action> | <output> | <gate> |
+| brief | Capture production intent and constraints | Approved brief | Human approval |
+| spec | Define scene objectives and acceptance criteria | Scene spec | Spec completeness check |
+| plan | Break work into scene tasks and milestones | Scene implementation plan | Plan review |
+| implement | Build scene, assets, materials, lighting, animation | Updated scene package | Internal checklist |
+| validate | Run scene validation plan | Validation report | Validation pass/fail |
+| review | Perform scene review checklist | Scene review report | Reviewer decision |
+| deliver | Prepare final handoff package | Delivery bundle + PR notes | Human go/no-go |
 
 ## Sensitive Actions
 

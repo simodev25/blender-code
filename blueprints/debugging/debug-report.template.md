@@ -1,4 +1,4 @@
-# Debugging Report
+# Blender Scene Debugging Report
 
 ## Symptom
 
@@ -6,9 +6,12 @@
 
 ## Reproduction
 
-```bash
-<reproduction_command>
-```
+- Scene file: <scene_file>
+- Blender version: <blender_version>
+- Engine: <cycles_or_eevee>
+- Steps:
+  1. <step_1>
+  2. <step_2>
 
 ## Observations
 
@@ -21,6 +24,14 @@
 | --- | --- | --- |
 | <hypothesis> | <evidence> | open |
 
+## Failure Class
+
+- [ ] Render error
+- [ ] Python script failure
+- [ ] Modifier stack issue
+- [ ] Texture loading/reference issue
+- [ ] Animation/rig evaluation issue
+
 ## Root Cause
 
 <root_cause_or_unknown>
@@ -31,4 +42,4 @@
 
 ## Security
 
-No secret should be pasted into this report.
+No credential, signed URL, token, or licensed asset key should be pasted into this report.

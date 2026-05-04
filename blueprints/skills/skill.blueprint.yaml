@@ -1,7 +1,7 @@
 schema_version: 1
 kind: skill
 name: skill
-description: "Generation contract for a Samourai skill."
+description: "Generation contract for a Blender-Code production skill."
 inputs:
   required:
     - skill_name
@@ -17,8 +17,8 @@ outputs:
   forbidden:
     - ".opencode/command/<skill_name>.md"
 safety:
-  secrets_policy: "Never include secrets in examples."
-  external_actions: "Any external action must be marked as sensitive."
+  secrets_policy: "Never include secrets in examples or script snippets."
+  external_actions: "External asset sync, cloud render submission, and remote publish actions must be marked as sensitive."
 tools_allowed:
   - read
   - search

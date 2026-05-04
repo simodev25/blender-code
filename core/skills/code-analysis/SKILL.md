@@ -1,46 +1,46 @@
 ---
 name: code-analysis
-description: Use when analyzing code for quality, patterns, dependencies, and improvement opportunities
+description: Use when analyzing Blender bpy scripts for quality, API usage patterns, dependencies, and optimization opportunities
 ---
 
-# Code Analysis
+# Blender Script Analysis
 
 ## Overview
 
-Perform structured code analysis to assess quality, identify patterns, map dependencies, and surface improvement opportunities. Provides actionable insights without modifying code.
+Perform structured analysis of Blender scripts/add-ons to assess quality, bpy API usage patterns, dependencies, and optimization opportunities. Provide actionable insights without modifying code.
 
 ## Objective
 
-Produce a comprehensive code analysis report covering quality metrics, architectural patterns, dependency mapping, and prioritized improvement recommendations.
+Produce a comprehensive Blender script analysis report covering quality metrics, API patterns, dependency mapping, and prioritized improvement recommendations.
 
 ## Inputs
 
-- Target: file path, directory, module, or component to analyze
-- Focus area (optional): "security", "performance", "maintainability", "dependencies"
+- Target: script file path, add-on module, or tools directory to analyze
+- Focus area (optional): "performance", "maintainability", "bpy-api", "pipeline reliability"
 - Baseline metrics (optional): previous analysis for comparison
 
 ## Outputs
 
 - Code quality assessment with metrics
-- Pattern and anti-pattern identification
+- Pattern and anti-pattern identification in bpy usage
 - Dependency map (internal and external)
 - Prioritized improvement recommendations
 
 ## Steps
 
-1. **Scope definition** — Identify files, modules, and boundaries to analyze
+1. **Scope definition** — Identify Blender scripts/modules and boundaries
 2. **Static analysis** — Measure complexity, coupling, cohesion, duplication
-3. **Pattern recognition** — Identify design patterns and anti-patterns
-4. **Dependency mapping** — Internal dependencies and external library usage
-5. **Security scan** — Hardcoded secrets, injection vectors, unsafe operations
-6. **Performance review** — Algorithm complexity, I/O patterns, resource management
+3. **bpy pattern recognition** — Identify good/poor API usage patterns
+4. **Dependency mapping** — Internal modules, external add-ons/libraries
+5. **Reliability scan** — Fragile context assumptions, unsafe mode/operator usage
+6. **Performance review** — Heavy loops, repeated depsgraph eval, unnecessary data duplication
 7. **Synthesize findings** — Prioritize by impact and effort
 8. **Generate report** — Structured output with actionable recommendations
 
 ## Output Format
 
 ```markdown
-## Code Analysis Report
+## Blender Script Analysis Report
 
 **Target**: <scope>
 **Date**: <ISO date>
@@ -51,10 +51,10 @@ Produce a comprehensive code analysis report covering quality metrics, architect
 |--------|-------|--------|
 | Avg complexity | X | ⚠️ Medium |
 | Duplication | X% | ✅ Low |
-| Test coverage | X% | ❌ Below threshold |
+| Validation coverage | X% | ❌ Below threshold |
 
 ### Patterns Found
-- ✅ <good pattern>: <where and why it works>
+- ✅ <good bpy pattern>: <where and why it works>
 - ⚠️ <anti-pattern>: <where and impact>
 
 ### Recommendations (prioritized)
@@ -74,4 +74,4 @@ Produce a comprehensive code analysis report covering quality metrics, architect
 - All files in scope are analyzed
 - Findings include file paths and line numbers
 - Recommendations are prioritized by impact
-- Security findings are always flagged regardless of focus area
+- Critical reliability/safety findings are always flagged regardless of focus area

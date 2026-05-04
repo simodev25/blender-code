@@ -1,69 +1,69 @@
 ---
 name: test-plan-generation
-description: Use when generating test plans with traceability to acceptance criteria and specifications
+description: Use when generating Blender scene validation plans with traceability to acceptance criteria and scene specifications
 ---
 
-# Test Plan Generation
+# Blender Validation Plan Generation
 
 ## Overview
 
-Generate comprehensive test plans that ensure every acceptance criterion has corresponding test coverage. Establishes traceability from requirements through test cases to verify complete coverage.
+Generate comprehensive Blender validation plans ensuring every acceptance criterion has verification coverage. Establish traceability from scene requirements through validation checks to final outputs.
 
 ## Objective
 
-Produce a `chg-<workItemRef>-test-plan.md` with test strategy, test cases matrix, and full traceability to specification acceptance criteria.
+Produce a `chg-<workItemRef>-test-plan.md` with validation strategy, check matrix, and full traceability to scene specification acceptance criteria.
 
 ## Inputs
 
 - Change specification (`chg-<workItemRef>-spec.md`) — required
-- System test strategy (`.samourai/core/governance/conventions/testing-strategy.md`) — if available
+- Production validation strategy (`.samourai/core/governance/conventions/testing-strategy.md`) — if available
 - Test plan template (`core/templates/test-plan-template.md`)
-- Existing test infrastructure and patterns in the codebase
+- Existing Blender validation scripts/patterns in the codebase
 
 ## Outputs
 
-- Complete test plan with strategy, cases, and traceability matrix
+- Complete validation plan with strategy, checks, and traceability matrix
 - Coverage analysis (which AC are covered, which need attention)
-- Data setup and environment requirements
+- Data/setup requirements (assets, HDRIs, cache states, render presets)
 
 ## Steps
 
-1. **Read specification** — Extract all acceptance criteria and edge cases
-2. **Review test strategy** — Align with project testing conventions
-3. **Determine test levels** — Unit, integration, e2e for each AC
-4. **Design test cases** — Positive, negative, boundary for each AC
-5. **Build traceability matrix** — AC → test cases mapping
-6. **Identify data requirements** — Test fixtures, mocks, seeds
-7. **Define manual verification** — What cannot be automated
-8. **Self-review** — Every AC has ≥1 test case; every test traces to an AC
+1. **Read specification** — Extract all scene AC and edge cases
+2. **Review validation strategy** — Align with project Blender conventions
+3. **Determine validation levels** — Scene integrity, lookdev/material, lighting/camera, render/export
+4. **Design validation cases** — Positive, negative, boundary checks for each AC
+5. **Build traceability matrix** — AC → validation case mapping
+6. **Identify setup requirements** — Required assets, add-ons, caches, references
+7. **Define manual verification** — Artistic checks that need human review
+8. **Self-review** — Every AC has ≥1 validation case and every case maps back to an AC
 
 ## Output Format
 
 Follow `core/templates/test-plan-template.md`:
-- Test Strategy (levels, tools, approach)
-- Test Cases Matrix (AC → test cases with expected results)
-- Traceability Matrix (AC ↔ test case cross-reference)
-- Data Setup Notes
-- Manual Verification Checklist
+- Validation Strategy (levels, tools, approach)
+- Validation Cases Matrix (AC → checks with expected results)
+- Traceability Matrix (AC ↔ validation case cross-reference)
+- Data/Asset Setup Notes
+- Manual Visual Verification Checklist
 
 ## Constraints
 
 - Every AC must have at least one test case
-- Test cases must include both positive and negative scenarios
-- Do not write test code — only describe test cases
-- Mark any AC that cannot be tested with current infrastructure as TODO
+- Validation cases must include both positive and negative scenarios
+- Do not write full implementation code — describe validation procedures and commands
+- Mark any AC that cannot be validated with current infrastructure as TODO
 
 ## Examples
 
-**AC**: "When cart is empty, checkout button is disabled"
-**Test cases**:
-- TC-1: Verify checkout button is disabled when cart has 0 items (positive)
-- TC-2: Verify checkout button becomes enabled when item is added (state transition)
-- TC-3: Verify checkout button returns to disabled when last item is removed (regression)
+**AC**: "Hero material shows no UV stretching in close-up render"
+**Validation cases**:
+- VC-1: Render close-up at target focal length and inspect checker distortion (positive)
+- VC-2: Intentionally apply wrong UV scale and verify distortion is detectable (negative)
+- VC-3: Re-run after topology adjustments to confirm no regression
 
 ## Acceptance Criteria
 
 - 100% AC coverage in traceability matrix (or explicit TODO with reason)
-- Every test case has expected result defined
-- Negative test cases exist for each error scenario in spec
-- Test strategy aligns with project conventions
+- Every validation case has expected result defined
+- Negative validation cases exist for major failure scenarios in spec
+- Validation strategy aligns with Blender project conventions

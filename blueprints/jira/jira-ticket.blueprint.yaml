@@ -1,10 +1,10 @@
 schema_version: 1
-kind: jira_ticket
-name: jira-ticket
-description: "Generation contract for a Jira ticket."
+kind: blender_brief
+name: blender-brief
+description: "Generation contract for a Blender production brief."
 inputs:
   required:
-    - issue_type
+    - brief_type
     - summary
     - problem
     - acceptance_criteria
@@ -14,14 +14,14 @@ inputs:
     - links
 outputs:
   primary:
-    - "jira-ticket-description.md"
+    - "blender-production-brief.md"
 safety:
-  secrets_policy: "Never include secrets or unnecessary personal data."
-  external_actions: "Creating or transitioning a Jira issue requires human approval."
-  destructive_actions: "Never close, delete, or transition without approval."
+  secrets_policy: "Never include secrets, licensed credentials, or private client data."
+  external_actions: "Publishing, external asset sourcing, or remote tracker actions require human approval."
+  destructive_actions: "Never archive, delete, or close tracked work without approval."
 tools_allowed:
   - read
   - search
 validation:
-  - "The ticket contains testable acceptance criteria."
-  - "The description does not duplicate comments unnecessarily."
+  - "The brief contains testable acceptance criteria."
+  - "The brief defines visual intent, technical constraints, and delivery expectations."

@@ -6,39 +6,39 @@ subtask: true
 ---
 
 <purpose>
-Run all project quality gates (build, test, lint), automatically fix any failures found, and commit all fixes in a single Conventional Commit.
+Run Blender production quality gates, automatically fix scene/output issues, and create one Conventional Commit for applied fixes.
 
 User invocation: `/check-fix [--fast]`
 
-Complements `/check` (which only reports) by adding automatic remediation. Delegates to `@fixer` for diagnosis and repair, then to `@committer` for the final commit.
+Complements `/check-blender-output` (report-only) by adding remediation. Delegates to `@fixer`, then `@committer` for final commit.
 </purpose>
 
 <inputs>
 <arguments>$ARGUMENTS</arguments>
 <parsing>
-- `--fast`: force fast quality gates first (when defined in project conventions), then proceed to full gates
-- No arguments: if fast quality gates are defined by the project, run them first; otherwise run full quality gates directly
+- `--fast`: run fast Blender checks first (scene validation + sample frame checks), then full gates
+- No arguments: run fast checks first when available, else run full Blender checks
 </parsing>
 </inputs>
 
 <process>
-1. Discover generated project skills in `.opencode/skills/project/**/SKILL.md`; select up to 2 relevant to build/test/ci/debug; apply as local constraints
+1. Discover generated project skills in `.opencode/skills/project/**/SKILL.md`; select up to 2 relevant to Blender validation/render/export.
 2. Read `.samourai/ai/agent/project-profile.md` when present and apply correction strategy:
    - TMA: minimal fix, regression protection, preserve existing behavior
    - Build: preserve feature intent, coverage, and release readiness
    - Guide: fix clarity, accuracy, links, and audience fit
    - Mix: classify the failure and apply the matching mode
-3. Determine fast-gate strategy: if project defines fast quality gates, run them first (or force this path with `--fast`); if fast gates are not defined, continue directly to full gates
-4. Run full quality gates (build, test, lint per project conventions)
-5. If failures found: systematically diagnose and fix each issue
-6. Re-run quality gates to verify fixes
+3. Determine fast-gate strategy for Blender checks (`validate_scene.py`, quick frame render, export smoke-check).
+4. Run full Blender quality gates (scene validation, render validation, export integrity, performance budgets) per project conventions.
+5. If failures found: systematically diagnose and fix each scene/output issue.
+6. Re-run quality gates to verify fixes.
 7. Repeat until all gates pass
 8. Delegate to `@committer` to create a single Conventional Commit summarizing all fixes
 </process>
 
 <output>
 After successful execution:
-- All quality gates passing
+- All Blender quality gates passing
 - Single commit with fixes (if any were needed)
 - Summary: `project_skills_applied`, `project_profile_applied`, gates run, issues fixed
 </output>

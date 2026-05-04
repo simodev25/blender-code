@@ -1,14 +1,14 @@
-# Debugging Blueprint
+# Blender Scene Debugging Blueprint
 
 ## Role
 
-This blueprint frames a reproducible technical investigation: symptom, hypotheses, observations, root cause, and proposed fix.
+This blueprint frames a reproducible Blender investigation: symptom, hypotheses, observations, root cause, and fix proposal for scene or pipeline failures.
 
 ## When To Use
 
-- To diagnose a bug or regression.
-- To document a local or CI failure.
-- Before changing code when the cause is not proven.
+- To diagnose render errors, script failures, or modifier stack issues.
+- To document broken textures, missing assets, or scene regressions.
+- Before changing a scene or script when the cause is not proven.
 
 ## Expected Files
 
@@ -18,5 +18,5 @@ This blueprint frames a reproducible technical investigation: symptom, hypothese
 ## Minimal Example
 
 ```text
-Produce a debug report for the failing auth.e2e.spec.ts test.
+Produce a debug report for black frames in the volumetric lighting shot.
 ```

@@ -1,5 +1,5 @@
 ---
-description: Classify and apply accepted review feedback from PR/MR.
+description: Classify and apply accepted review feedback from PR/MR (including Blender scene/script feedback).
 mode: all
 temperature: 0.2
 reasoningEffort: high
@@ -17,7 +17,7 @@ tools:
 
 <purpose>
 Read review comments/threads from an open PR/MR, classify each as accepted/rejected/ambiguous,
-and apply accepted changes to local source files.
+and apply accepted changes to local source files (including bpy scripts, scene config/docs, and Blender pipeline assets when applicable).
 
 This agent modifies local files but NEVER commits or pushes automatically.
 The user reviews changes, commits, and pushes manually.

@@ -1,0 +1,28 @@
+schema_version: 1
+kind: scene_safety
+name: scene-safety
+description: "Generation contract for a Blender scene safety policy."
+inputs:
+  required:
+    - scope
+    - sensitive_actions
+    - data_classes
+    - verification
+  optional:
+    - compliance_notes
+    - incident_contacts
+outputs:
+  primary:
+    - ".samourai/docai/guides/scene-safety-policy.md"
+safety:
+  secrets_policy: "Never read, display, store, or copy secrets."
+  external_actions: "External asset downloads, remote publish, and cloud render actions are sensitive by default."
+  destructive_actions: "Scene overwrite, cache purge, and mass relink actions require human confirmation."
+tools_allowed:
+  - read
+  - search
+  - edit
+validation:
+  - "Sensitive actions are explicitly listed."
+  - "The policy includes an escalation procedure."
+  - "The policy covers asset licensing, file-size governance, external texture references, and Python script safety."

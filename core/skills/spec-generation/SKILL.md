@@ -1,49 +1,49 @@
 ---
 name: spec-generation
-description: Use when generating or refining change specifications from requirements and user stories
+description: Use when generating or refining Blender scene specifications from creative briefs and production requirements
 ---
 
-# Specification Generation
+# Blender Scene Spec Generation
 
 ## Overview
 
-Generate comprehensive, implementation-agnostic change specifications from user stories, requirements, and domain context. Ensures every specification is complete, consistent, and ready to drive implementation planning.
+Generate comprehensive, implementation-agnostic Blender scene specifications from production briefs, storyboard notes, and art direction. Ensure the scene spec is complete, consistent, and ready to drive execution planning.
 
 ## Objective
 
-Produce a canonical `chg-<workItemRef>-spec.md` that serves as the single source of truth for what a change must achieve, without prescribing how.
+Produce a canonical `chg-<workItemRef>-spec.md` that serves as the single source of truth for what the Blender scene must achieve, without prescribing exact implementation steps.
 
 ## Inputs
 
-- User story or ticket content (required)
-- Planning session context or PM summary (required)
-- System specification (`.samourai/docai/spec/**`) for context
+- Creative brief, storyboard text, or ticket content (required)
+- PM summary and production constraints (required)
+- Existing scene/system documentation (`.samourai/docai/spec/**`) for continuity
 - Change spec template (`core/templates/change-spec-template.md`)
 
 ## Outputs
 
-- Complete specification file following the change spec template
-- Traceable acceptance criteria linked to requirements
+- Complete scene specification file following the change spec template
+- Traceable acceptance criteria linked to creative and delivery requirements
 - Explicit scope boundaries (goals and non-goals)
-- Risk assessment and dependency list
+- Risk assessment and dependency list (assets, plugins, render capacity)
 
 ## Steps
 
-1. **Gather context** — Read ticket, user story analysis, PM planning summary
-2. **Review system spec** — Understand current behavior and contracts
-3. **Define problem** — Articulate what is broken or missing from user perspective
-4. **Set goals** — Define measurable outcomes (not tasks)
-5. **Define scope** — Explicit boundaries: what changes, what does not
-6. **Write acceptance criteria** — Each AC is specific, testable, non-overlapping
-7. **Identify risks** — Technical, business, and integration risks
-8. **List dependencies** — Prerequisites and external requirements
-9. **Define DoD** — What "done" looks like beyond AC (docs, tests, review)
-10. **Self-review** — Verify: Is every AC testable? Is scope unambiguous? Are risks addressed?
+1. **Gather context** — Read brief, references, PM summary, existing scene notes
+2. **Review current scene baseline** — Existing assets, naming conventions, render pipeline constraints
+3. **Define scene objective** — What visual/narrative outcome is required
+4. **Set goals** — Measurable outcomes (composition readability, mood targets, render output)
+5. **Define scope** — What scene elements are in/out (objects, materials, animation, shots)
+6. **Write acceptance criteria** — Specific, testable, non-overlapping criteria
+7. **Identify risks** — Asset readiness, render times, simulation stability, plugin reliance
+8. **List dependencies** — Required assets, HDRIs, add-ons, export formats, external references
+9. **Define DoD** — What done means beyond AC (documentation, validation renders, export checks)
+10. **Self-review** — Ensure ACs are testable and visual intent is unambiguous
 
 ## Output Format
 
 Follow `core/templates/change-spec-template.md` structure:
-- Problem / Goal
+- Scene Goal / Visual Intent
 - Scope / Non-goals
 - Acceptance Criteria (numbered, testable)
 - Definition of Done
@@ -52,20 +52,20 @@ Follow `core/templates/change-spec-template.md` structure:
 
 ## Constraints
 
-- No implementation details (no code, no architecture decisions)
+- No low-level implementation directives (no exact node graph scripts or modeling micro-steps)
 - Every AC must be independently testable
 - Non-goals only where genuine ambiguity exists
 - Information stated once, in one section (no duplication)
 
 ## Examples
 
-**Good AC**: "When a user searches with an empty query, the system displays the 10 most recent products"
-**Bad AC**: "Search should work well" (not testable, not specific)
+**Good AC**: "Hero object uses PBR material with visible roughness breakup and no texture stretching at 1080p close-up"
+**Bad AC**: "Materials should look good" (not testable, not specific)
 
 ## Acceptance Criteria
 
 - Spec follows the canonical template structure
-- Every user story requirement maps to at least one AC
+- Every brief requirement maps to at least one AC
 - No AC is a duplicate or subset of another
 - Risks section addresses identified edge cases
-- Spec is implementation-agnostic
+- Spec is implementation-agnostic and production-ready for Blender planning

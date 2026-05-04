@@ -1,7 +1,7 @@
 schema_version: 1
 kind: agent
 name: agent
-description: "Generation contract for a Samourai agent."
+description: "Generation contract for a Blender-Code scene agent."
 inputs:
   required:
     - agent_name
@@ -18,8 +18,8 @@ outputs:
     - ".opencode/agent/<agent_name>.md"
 safety:
   secrets_policy: "Never read, display, store, or copy secrets."
-  external_actions: "GitHub, Jira, CI, and publishing require human approval."
-  destructive_actions: "Ask for confirmation before deletion, reset, merge, rebase, or overwrite."
+  external_actions: "Publishing scene outputs, remote PR actions, and external asset sync require human approval."
+  destructive_actions: "Ask for confirmation before deleting caches, resetting branches, relinking assets globally, or overwriting .blend files."
 tools_allowed:
   - read
   - search

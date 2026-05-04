@@ -1,0 +1,27 @@
+schema_version: 1
+kind: scene_review
+name: scene-review
+description: "Blender-Code scene review contract."
+inputs:
+  required:
+    - scene_scope
+    - acceptance_criteria
+    - validation_evidence
+  optional:
+    - brief_context
+    - risk_focus
+outputs:
+  primary:
+    - ".samourai/tmpai/scene-review/<branch>/review-draft.md"
+    - ".samourai/tmpai/scene-review/<branch>/findings.json"
+safety:
+  secrets_policy: "Report suspected secrets or credentialed paths without copying values."
+  external_actions: "Publishing a remote review or triggering external renders is sensitive and requires approval."
+  destructive_actions: "No destructive scene action during review."
+tools_allowed:
+  - read
+  - search
+  - shell_readonly
+validation:
+  - "Findings cite scene file/object/material/collection when possible."
+  - "Severity levels are justified."

@@ -1,23 +1,23 @@
 ---
 name: verdict-decision
-description: Use when evaluating change readiness and producing a GO/NO-GO decision based on quality gates
+description: Use when evaluating Blender scene delivery readiness and producing a GO/NO-GO decision based on validation gates
 ---
 
-# Verdict Decision
+# Blender Scene Verdict Decision
 
 ## Overview
 
-Evaluate change readiness by aggregating quality signals across the development lifecycle. Produces a definitive GO/NO-GO verdict based on hard gates (must pass) and soft gates (advisory).
+Evaluate Blender scene readiness by aggregating quality signals across the production lifecycle. Produce a definitive GO/NO-GO verdict based on hard gates (must pass) and soft gates (advisory).
 
 ## Objective
 
-Provide an evidence-based, deterministic verdict on whether a change is ready for human review and merge.
+Provide an evidence-based, deterministic verdict on whether a scene package is ready for review, handoff, and delivery.
 
 ## Inputs
 
 - workItemRef to locate change artifacts (required)
 - PM notes with phase completion status
-- Quality gate results (build, tests, lint)
+- Validation gate results (scene checks, render checks, export checks)
 - Review status and findings
 
 ## Outputs
@@ -28,9 +28,9 @@ Provide an evidence-based, deterministic verdict on whether a change is ready fo
 
 ## Steps
 
-1. **Collect evidence** — Read PM notes, review reports, quality gate logs
-2. **Evaluate hard gates** — Build, tests, critical findings, spec compliance
-3. **Evaluate soft gates** — Code review, test coverage, documentation, plan completion
+1. **Collect evidence** — Read PM notes, review reports, validation logs
+2. **Evaluate hard gates** — Scene integrity, required renders, export validity, critical findings, spec compliance
+3. **Evaluate soft gates** — Naming conventions, optimization targets, documentation completeness
 4. **Assess risk** — Aggregate gate results into risk level
 5. **Render verdict** — GO (all hard gates pass) or NO-GO (any hard gate fails)
 6. **List actions** — Required remediation for NO-GO verdict

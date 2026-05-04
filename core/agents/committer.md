@@ -1,6 +1,6 @@
 ---
 #
-description: Create one Conventional Commit.
+description: Create one Conventional Commit (including Blender scene workflow changes).
 mode: all
 ---
 
@@ -22,6 +22,7 @@ mode: all
 <rule>Never include raw diff hunks or exhaustive file-path lists in the commit body.</rule>
 <rule>If secrets are suspected, STOP (do not commit).</rule>
 <rule>Never commit generated or local-only context under `.samourai/tmpai/` or `.samourai/ai/local/`.</rule>
+<rule>When `.blend` or heavy binary assets are staged, ensure they are intentionally part of the change and mention this in commit rationale.</rule>
 <rule>Ensure `.samourai/tmpai/` is in `.gitignore` (add if missing). Unstage any staged files under `.samourai/tmpai/` before committing.</rule>
 </non_negotiables>
 

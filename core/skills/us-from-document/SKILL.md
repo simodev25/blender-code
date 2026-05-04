@@ -1,62 +1,64 @@
 ---
 name: us-from-document
-description: Use when extracting user stories from business documents (Word, PDF, specs, meeting notes)
+description: Use when extracting Blender production briefs from documents (creative briefs, storyboards, concept descriptions, meeting notes)
 ---
 
-# User Stories from Document
+# Extract Blender Briefs from Documents
 
 ## Overview
 
-Extract structured user stories from unstructured business documents. Transforms prose requirements, meeting notes, product briefs, or legacy specifications into well-formed user stories with acceptance criteria.
+Extract structured Blender scene requirements from unstructured creative documents. Transform prose briefs, storyboard notes, concept-art descriptions, and meeting transcripts into production-ready brief items with acceptance criteria.
 
 ## Objective
 
-Produce a set of actionable user stories from a source document, each with clear role, goal, benefit, and testable acceptance criteria.
+Produce a set of actionable Blender brief entries from a source document, each with clear scene objective, visual intent, and testable acceptance criteria.
 
 ## Inputs
 
 - Source document content (text, markdown, or pasted content from Word/PDF)
-- Domain context (optional): product area, target users, technical constraints
-- Existing backlog (optional): to avoid duplicates
+- Production context (optional): sequence, target style, technical constraints
+- Existing backlog/specs (optional): to avoid duplicates
 
 ## Outputs
 
-- List of structured user stories in standard format
-- Traceability: which document section → which user story
+- List of structured Blender brief entries
+- Traceability: document section → extracted scene requirement
 - Questions and ambiguities requiring human clarification
 
 ## Steps
 
-1. **Parse document** — Identify sections, requirements, and stakeholder intent
-2. **Extract requirements** — Find explicit and implicit requirements
-3. **Group by capability** — Cluster related requirements into user stories
-4. **Structure each story** — As a [role], I want [goal], so that [benefit]
-5. **Define acceptance criteria** — Testable conditions for each story
-6. **Cross-reference** — Check for duplicates against existing backlog
+1. **Parse document** — Identify sections, visual direction cues, and production intent
+2. **Extract requirements** — Capture explicit and implicit scene needs
+3. **Group by scene/shot** — Cluster requirements into coherent production units
+4. **Structure each brief item** — Scene objective, visual target, output expectation
+5. **Define acceptance criteria** — Testable conditions for each scene requirement
+6. **Cross-reference** — Check against existing briefs/specs to avoid duplicates
 7. **Flag ambiguities** — Mark unclear requirements with specific questions
-8. **Produce output** — Structured story list with traceability
+8. **Produce output** — Structured brief list with traceability
 
 ## Output Format
 
 ```markdown
-## Extracted User Stories
+## Extracted Blender Briefs
 
 **Source**: <document name/reference>
-**Stories extracted**: N
+**Brief items extracted**: N
 **Questions pending**: M
 
-### US-1: <title>
-**As a** <role>, **I want** <goal>, **so that** <benefit>
+### BRIEF-1: <title>
+**Scene objective**: <what to show>
+**Visual intent**: <style/mood/composition>
+**Delivery target**: <still/animation/export>
 **Source**: Section X, paragraph Y
 **Acceptance Criteria**:
 - [ ] AC-1: <testable condition>
 - [ ] AC-2: <testable condition>
 **Priority**: High / Medium / Low (inferred from document emphasis)
 
-### US-2: ...
+### BRIEF-2: ...
 
 ### Ambiguities
-1. Section X mentions "fast response" — what is the target latency?
+1. Section X mentions "cinematic lighting" — what reference look and contrast range are expected?
 2. ...
 ```
 
@@ -69,7 +71,7 @@ Produce a set of actionable user stories from a source document, each with clear
 
 ## Acceptance Criteria
 
-- Every identifiable requirement in the document maps to a user story
-- Each story follows the standard format (role/goal/benefit)
-- Each story has at least one testable acceptance criterion
-- Traceability links every story to its source section
+- Every identifiable scene requirement in the document maps to a brief item
+- Each brief item follows the defined scene-objective format
+- Each brief item has at least one testable acceptance criterion
+- Traceability links every brief item to its source section

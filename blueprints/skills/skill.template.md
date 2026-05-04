@@ -23,4 +23,4 @@ description: <when to use this skill in one sentence>
 
 - Do not invent missing context.
 - Never include a secret, token, or credential.
-- Do not execute external actions without human approval.
+- Do not trigger external render/publish actions without human approval.

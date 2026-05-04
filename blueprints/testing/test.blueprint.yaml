@@ -1,7 +1,7 @@
 schema_version: 1
-kind: testing
-name: test
-description: "Generation contract for a test plan."
+kind: validation
+name: validation
+description: "Generation contract for a Blender scene validation plan."
 inputs:
   required:
     - scope
@@ -12,15 +12,15 @@ inputs:
     - test_data
 outputs:
   primary:
-    - ".samourai/docai/changes/<change>/chg-<ref>-test-plan.md"
+    - ".samourai/docai/changes/<change>/chg-<ref>-validation-plan.md"
 safety:
-  secrets_policy: "Never use real credentials as test data."
-  external_actions: "Tests against external services require approval."
-  destructive_actions: "Destructive tests require a dedicated environment and human approval."
+  secrets_policy: "Never include credentials in validation scripts or asset links."
+  external_actions: "External render farms, cloud storage checks, or remote asset validation require approval."
+  destructive_actions: "Destructive scene validation requires a dedicated environment and human approval."
 tools_allowed:
   - read
   - search
   - shell_readonly
 validation:
-  - "Each acceptance criterion has at least one test."
-  - "External or destructive tests are marked."
+  - "Each acceptance criterion has at least one validation step."
+  - "External or destructive validations are marked."

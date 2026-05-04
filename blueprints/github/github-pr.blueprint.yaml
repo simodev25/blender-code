@@ -1,14 +1,14 @@
 schema_version: 1
 kind: github_pr
 name: github-pr
-description: "Generation contract for a GitHub Pull Request."
+description: "Generation contract for a Blender scene GitHub Pull Request."
 inputs:
   required:
     - branch
     - base_branch
     - summary
     - changes
-    - test_evidence
+    - validation_evidence
   optional:
     - linked_issues
     - screenshots
@@ -25,5 +25,5 @@ tools_allowed:
   - search
   - shell_readonly
 validation:
-  - "The PR lists executed tests."
+  - "The PR lists executed scene validations."
   - "Risks and rollback notes are included when relevant."
