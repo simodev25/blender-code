@@ -152,7 +152,7 @@ Open questions (from spec):
 
 **Tasks**:
 
-- [ ] **3.1** Add a new checklist section “Camera & Render Quality” to `blueprints/scene-review/scene-review-checklist.md` with measurable criteria:
+- [x] **3.1** Add a new checklist section “Camera & Render Quality” to `blueprints/scene-review/scene-review-checklist.md` with measurable criteria: (Added dedicated Blender 4.x section with measurable thresholds/tolerances and override gates)
   - Focal length within ±10 mm of scene-type preset (or documented override)
   - Camera distance is consistent with heuristic range per `focal_factor` (or documented override)
   - Clipping planes match scene-type defaults (or documented override)
@@ -160,12 +160,15 @@ Open questions (from spec):
   - Samples meet tier minimums (preview ≥ 64; draft ≥ 128; production ≥ 256)
   - Denoiser enabled for draft/production with required passes (OIDN)
   - Output resolution meets tier minimums (draft ≥ 1280×720; production ≥ 1920×1080)
-- [ ] **3.2** Cross-link the checklist section to the knowledge document for definitions, tables, and override policy (**F-9**).
-- [ ] **3.3** Verify measurability: ensure 0 subjective/threshold-free criteria in the new section (**NFR-4**).
+- [x] **3.2** Cross-link the checklist section to the knowledge document for definitions, tables, and override policy (**F-9**). (Checklist section links directly to `.samourai/docai/knowledge/blender/camera-render-reference.md`)
+- [x] **3.3** Verify measurability: ensure 0 subjective/threshold-free criteria in the new section (**NFR-4**). (All new checks use explicit numeric thresholds, enumerated profiles/engines, or required documented overrides)
 
 **Acceptance Criteria**:
 
 - Must: **AC-F9-1**, **AC-F9-2**, **AC-NFR4-1**.
+- Criterion: AC-F9-1 — PASSED (checklist now includes explicit Camera & Render Quality section with deterministic pass/fail items)
+- Criterion: AC-F9-2 — PASSED (all required camera/render controls covered: focal length, distance heuristic, clipping, engine, samples, denoiser, resolution)
+- Criterion: AC-NFR4-1 — PASSED (new section contains no subjective criteria; each item has numeric thresholds or explicit enumerations/override requirements)
 
 **Files and modules**:
 
@@ -243,4 +246,5 @@ Open questions (from spec):
 | Phase | Status | Started | Completed | Commit | Notes |
 |-------|--------|---------|-----------|--------|-------|
 | Phase 1: Create Blender camera & render reference document | COMPLETED | 2026-05-04 | 2026-05-04 | c130267 | Architect consulted for OQ-2/OQ-3/OQ-4; canonical knowledge doc created and AC pass evidence recorded. |
-| Phase 2: Update agent instructions | BLOCKED | 2026-05-04 | - | - | Content updates prepared in `.opencode/agent/coder.md` and `.opencode/agent/designer.md`, but phase commit blocked: git identity not configured for `@committer`. |
+| Phase 2: Update agent instructions | COMPLETED | 2026-05-04 | 2026-05-04 | 57af0c9 | Agent guidance now links directly to canonical Blender camera/render reference in one hop (`coder.md`, `designer.md`). |
+| Phase 3: Update scene review checklist with camera & render validation criteria | COMPLETED | 2026-05-04 | 2026-05-04 | - | Added measurable Blender 4.x camera/render quality checks with thresholds for focal length, distance heuristic, clipping, engine, samples, denoiser, and resolution. |

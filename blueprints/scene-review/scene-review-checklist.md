@@ -24,6 +24,17 @@
 - [ ] Heavy modifiers/simulations are optimized or baked when needed.
 - [ ] Output resolution, frame range, and format are aligned with delivery targets.
 
+## Camera & Render Quality (Blender 4.x)
+
+- [ ] Scene type is identified and the matching camera/render profile is referenced from `.samourai/docai/knowledge/blender/camera-render-reference.md`.
+- [ ] Focal length is within ±10 mm of the scene-type preset; otherwise an explicit documented override exists.
+- [ ] Camera distance follows `camera_distance = subject_bounding_box_diagonal × focal_factor` for the selected scene type (tolerance ±15%); otherwise an explicit documented override exists.
+- [ ] Clipping planes match the selected scene-type defaults (standard, product/macro, or architectural exterior); otherwise an explicit documented override exists.
+- [ ] Render engine matches the decision tree outcome (Cycles or EEVEE) for the scene requirements.
+- [ ] Sample count meets minimum tier thresholds: preview ≥ 64, draft ≥ 128, production ≥ 256.
+- [ ] Draft/production renders have OIDN denoiser enabled with required passes (combined + albedo + normal).
+- [ ] Output resolution meets minimum tier thresholds: draft ≥ 1280×720, production ≥ 1920×1080.
+
 ## Animation Correctness (if applicable)
 
 - [ ] Keyframes interpolate as intended; no accidental spikes.
