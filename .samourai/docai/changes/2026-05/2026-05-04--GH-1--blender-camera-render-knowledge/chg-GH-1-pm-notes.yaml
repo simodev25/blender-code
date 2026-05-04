@@ -1,0 +1,33 @@
+change_id: GH-1
+title: "Agents lack Blender domain knowledge for camera positioning and render quality"
+phases:
+  clarify_scope: { started: "2026-05-04T10:00:00Z", completed: "2026-05-04T10:05:00Z" }
+  specification: { started: "2026-05-04T10:05:00Z", completed: "2026-05-04T10:15:00Z" }
+  test_planning: { started: "2026-05-04T10:15:00Z", completed: "2026-05-04T10:25:00Z" }
+  delivery_planning: { started: "2026-05-04T10:15:00Z", completed: "2026-05-04T10:25:00Z" }
+  delivery: { started: "2026-05-04T10:25:00Z", completed: "2026-05-04T10:45:00Z" }
+  system_spec_update: { started: "2026-05-04T10:45:00Z", completed: "2026-05-04T10:55:00Z" }
+  review_fix: { started: "2026-05-04T10:45:00Z", completed: "2026-05-04T10:55:00Z" }
+  quality_gates: { started: null, completed: null }
+  dod_check: { started: "2026-05-04T10:55:00Z", completed: "2026-05-04T11:00:00Z" }
+  pr_creation: { started: "2026-05-04T11:00:00Z", completed: null, url: null }
+decisions:
+  - text: "Created minimal testing-strategy.md to unblock test-plan-writer agent"
+    date: "2026-05-04"
+  - text: "Quality gates phase skipped — documentation-only change, no build/test/lint applicable"
+    date: "2026-05-04"
+open_questions: []
+blockers: []
+notes:
+  - text: "User reported agents make camera positioning and render quality errors. No clarification questions answered — proceeding with best interpretation."
+    type: info
+    date: "2026-05-04"
+  - text: "test-plan-writer blocked 2x on missing testing-strategy.md; created minimal file to unblock. Agent should be more resilient to missing optional files."
+    type: retro
+    date: "2026-05-04"
+  - text: "coder blocked on git identity despite global config existing; committer subagent checked local config only. Minor friction."
+    type: retro
+    date: "2026-05-04"
+  - text: "DoD check PASSED — all plan tasks complete, all AC satisfied, review PASS"
+    type: info
+    date: "2026-05-04"
